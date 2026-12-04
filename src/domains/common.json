@@ -1,0 +1,672 @@
+{
+  "id": "common",
+  "label": {
+    "zh": "公共属性",
+    "en": "Common"
+  },
+  "version": 1,
+  "sections": [
+    {
+      "id": "visual",
+      "label": {
+        "zh": "美术与风格",
+        "en": "Art & style"
+      }
+    },
+    {
+      "id": "output",
+      "label": {
+        "zh": "构图与输出",
+        "en": "Composition"
+      }
+    }
+  ],
+  "attributes": [
+    {
+      "id": "style",
+      "sectionId": "visual",
+      "type": "single",
+      "label": {
+        "zh": "美术风格",
+        "en": "Art style"
+      },
+      "options": [
+        {
+          "id": "real",
+          "label": {
+            "zh": "写实摄影",
+            "en": "photorealistic photography"
+          },
+          "prompt": {
+            "zh": "写实摄影",
+            "en": "photorealistic photography"
+          }
+        },
+        {
+          "id": "anime",
+          "label": {
+            "zh": "日系动漫",
+            "en": "anime illustration"
+          },
+          "prompt": {
+            "zh": "日系动漫",
+            "en": "anime illustration"
+          }
+        },
+        {
+          "id": "ink",
+          "label": {
+            "zh": "国风水墨",
+            "en": "Chinese ink painting"
+          },
+          "prompt": {
+            "zh": "国风水墨",
+            "en": "Chinese ink painting"
+          }
+        },
+        {
+          "id": "pixel",
+          "label": {
+            "zh": "像素艺术",
+            "en": "pixel art"
+          },
+          "prompt": {
+            "zh": "像素艺术",
+            "en": "pixel art"
+          }
+        },
+        {
+          "id": "oil",
+          "label": {
+            "zh": "厚涂油画",
+            "en": "oil painting"
+          },
+          "prompt": {
+            "zh": "厚涂油画",
+            "en": "oil painting"
+          }
+        },
+        {
+          "id": "3d",
+          "label": {
+            "zh": "风格化3D",
+            "en": "stylized 3D render"
+          },
+          "prompt": {
+            "zh": "风格化3D",
+            "en": "stylized 3D render"
+          }
+        },
+        {
+          "id": "comic",
+          "label": {
+            "zh": "漫画",
+            "en": "comic book illustration"
+          },
+          "prompt": {
+            "zh": "漫画",
+            "en": "comic book illustration"
+          }
+        },
+        {
+          "id": "concept",
+          "label": {
+            "zh": "概念艺术",
+            "en": "concept art"
+          },
+          "prompt": {
+            "zh": "概念艺术",
+            "en": "concept art"
+          }
+        }
+      ],
+      "customizable": true,
+      "order": 0
+    },
+    {
+      "id": "theme",
+      "sectionId": "visual",
+      "type": "single",
+      "label": {
+        "zh": "题材",
+        "en": "Theme"
+      },
+      "options": [
+        {
+          "id": "xianxia",
+          "label": {
+            "zh": "仙侠",
+            "en": "xianxia fantasy"
+          },
+          "prompt": {
+            "zh": "仙侠",
+            "en": "xianxia fantasy"
+          }
+        },
+        {
+          "id": "western",
+          "label": {
+            "zh": "西方奇幻",
+            "en": "western fantasy"
+          },
+          "prompt": {
+            "zh": "西方奇幻",
+            "en": "western fantasy"
+          }
+        },
+        {
+          "id": "modern",
+          "label": {
+            "zh": "现代",
+            "en": "modern"
+          },
+          "prompt": {
+            "zh": "现代",
+            "en": "modern"
+          }
+        },
+        {
+          "id": "scifi",
+          "label": {
+            "zh": "科幻",
+            "en": "sci-fi"
+          },
+          "prompt": {
+            "zh": "科幻",
+            "en": "sci-fi"
+          }
+        },
+        {
+          "id": "cyber",
+          "label": {
+            "zh": "赛博朋克",
+            "en": "cyberpunk"
+          },
+          "prompt": {
+            "zh": "赛博朋克",
+            "en": "cyberpunk"
+          }
+        },
+        {
+          "id": "post",
+          "label": {
+            "zh": "末日",
+            "en": "post-apocalyptic"
+          },
+          "prompt": {
+            "zh": "末日",
+            "en": "post-apocalyptic"
+          }
+        }
+      ],
+      "customizable": true,
+      "order": 10
+    },
+    {
+      "id": "primaryColor",
+      "sectionId": "visual",
+      "type": "color",
+      "label": {
+        "zh": "主色",
+        "en": "Primary color"
+      },
+      "customizable": true,
+      "order": 20
+    },
+    {
+      "id": "palette",
+      "sectionId": "visual",
+      "type": "single",
+      "label": {
+        "zh": "配色",
+        "en": "Palette"
+      },
+      "options": [
+        {
+          "id": "warm",
+          "label": {
+            "zh": "暖色调",
+            "en": "warm palette"
+          },
+          "prompt": {
+            "zh": "暖色调",
+            "en": "warm palette"
+          }
+        },
+        {
+          "id": "cold",
+          "label": {
+            "zh": "冷色调",
+            "en": "cool palette"
+          },
+          "prompt": {
+            "zh": "冷色调",
+            "en": "cool palette"
+          }
+        },
+        {
+          "id": "mono",
+          "label": {
+            "zh": "单色",
+            "en": "monochromatic"
+          },
+          "prompt": {
+            "zh": "单色",
+            "en": "monochromatic"
+          }
+        },
+        {
+          "id": "muted",
+          "label": {
+            "zh": "低饱和",
+            "en": "muted colors"
+          },
+          "prompt": {
+            "zh": "低饱和",
+            "en": "muted colors"
+          }
+        },
+        {
+          "id": "vivid",
+          "label": {
+            "zh": "高饱和",
+            "en": "vivid colors"
+          },
+          "prompt": {
+            "zh": "高饱和",
+            "en": "vivid colors"
+          }
+        }
+      ],
+      "customizable": true,
+      "order": 30
+    },
+    {
+      "id": "lighting",
+      "sectionId": "visual",
+      "type": "single",
+      "label": {
+        "zh": "光照",
+        "en": "Lighting"
+      },
+      "options": [
+        {
+          "id": "soft",
+          "label": {
+            "zh": "柔光",
+            "en": "soft lighting"
+          },
+          "prompt": {
+            "zh": "柔光",
+            "en": "soft lighting"
+          }
+        },
+        {
+          "id": "rim",
+          "label": {
+            "zh": "轮廓光",
+            "en": "rim lighting"
+          },
+          "prompt": {
+            "zh": "轮廓光",
+            "en": "rim lighting"
+          }
+        },
+        {
+          "id": "natural",
+          "label": {
+            "zh": "自然光",
+            "en": "natural light"
+          },
+          "prompt": {
+            "zh": "自然光",
+            "en": "natural light"
+          }
+        },
+        {
+          "id": "back",
+          "label": {
+            "zh": "逆光",
+            "en": "backlighting"
+          },
+          "prompt": {
+            "zh": "逆光",
+            "en": "backlighting"
+          }
+        },
+        {
+          "id": "dramatic",
+          "label": {
+            "zh": "戏剧光",
+            "en": "dramatic lighting"
+          },
+          "prompt": {
+            "zh": "戏剧光",
+            "en": "dramatic lighting"
+          }
+        }
+      ],
+      "customizable": true,
+      "order": 40
+    },
+    {
+      "id": "framing",
+      "sectionId": "output",
+      "type": "single",
+      "label": {
+        "zh": "景别",
+        "en": "Framing"
+      },
+      "options": [
+        {
+          "id": "close",
+          "label": {
+            "zh": "特写",
+            "en": "close-up"
+          },
+          "prompt": {
+            "zh": "特写",
+            "en": "close-up"
+          }
+        },
+        {
+          "id": "half",
+          "label": {
+            "zh": "半身",
+            "en": "half-body"
+          },
+          "prompt": {
+            "zh": "半身",
+            "en": "half-body"
+          }
+        },
+        {
+          "id": "full",
+          "label": {
+            "zh": "全身",
+            "en": "full-body"
+          },
+          "prompt": {
+            "zh": "全身",
+            "en": "full-body"
+          }
+        },
+        {
+          "id": "sheet",
+          "label": {
+            "zh": "角色设定多视图",
+            "en": "character turnaround sheet"
+          },
+          "prompt": {
+            "zh": "角色设定多视图",
+            "en": "character turnaround sheet"
+          }
+        }
+      ],
+      "customizable": true,
+      "order": 50
+    },
+    {
+      "id": "view",
+      "sectionId": "output",
+      "type": "single",
+      "label": {
+        "zh": "视角",
+        "en": "View"
+      },
+      "options": [
+        {
+          "id": "front",
+          "label": {
+            "zh": "正面",
+            "en": "front view"
+          },
+          "prompt": {
+            "zh": "正面",
+            "en": "front view"
+          }
+        },
+        {
+          "id": "side",
+          "label": {
+            "zh": "侧面",
+            "en": "side view"
+          },
+          "prompt": {
+            "zh": "侧面",
+            "en": "side view"
+          }
+        },
+        {
+          "id": "back",
+          "label": {
+            "zh": "背面",
+            "en": "back view"
+          },
+          "prompt": {
+            "zh": "背面",
+            "en": "back view"
+          }
+        },
+        {
+          "id": "three",
+          "label": {
+            "zh": "四分之三视角",
+            "en": "three-quarter view"
+          },
+          "prompt": {
+            "zh": "四分之三视角",
+            "en": "three-quarter view"
+          }
+        },
+        {
+          "id": "iso",
+          "label": {
+            "zh": "等轴测",
+            "en": "isometric view"
+          },
+          "prompt": {
+            "zh": "等轴测",
+            "en": "isometric view"
+          }
+        },
+        {
+          "id": "top",
+          "label": {
+            "zh": "俯视",
+            "en": "top-down view"
+          },
+          "prompt": {
+            "zh": "俯视",
+            "en": "top-down view"
+          }
+        }
+      ],
+      "customizable": true,
+      "order": 60
+    },
+    {
+      "id": "background",
+      "sectionId": "output",
+      "type": "single",
+      "label": {
+        "zh": "背景",
+        "en": "Background"
+      },
+      "options": [
+        {
+          "id": "plain",
+          "label": {
+            "zh": "纯色背景",
+            "en": "plain background"
+          },
+          "prompt": {
+            "zh": "纯色背景",
+            "en": "plain background"
+          }
+        },
+        {
+          "id": "transparent",
+          "label": {
+            "zh": "透明背景",
+            "en": "transparent background"
+          },
+          "prompt": {
+            "zh": "透明背景",
+            "en": "transparent background"
+          }
+        },
+        {
+          "id": "forest",
+          "label": {
+            "zh": "森林",
+            "en": "forest background"
+          },
+          "prompt": {
+            "zh": "森林",
+            "en": "forest background"
+          }
+        },
+        {
+          "id": "studio",
+          "label": {
+            "zh": "摄影棚",
+            "en": "studio background"
+          },
+          "prompt": {
+            "zh": "摄影棚",
+            "en": "studio background"
+          }
+        },
+        {
+          "id": "city",
+          "label": {
+            "zh": "城市",
+            "en": "city background"
+          },
+          "prompt": {
+            "zh": "城市",
+            "en": "city background"
+          }
+        }
+      ],
+      "customizable": true,
+      "order": 70
+    },
+    {
+      "id": "purpose",
+      "sectionId": "output",
+      "type": "single",
+      "label": {
+        "zh": "用途",
+        "en": "Purpose"
+      },
+      "options": [
+        {
+          "id": "sprite",
+          "label": {
+            "zh": "游戏素材",
+            "en": "game asset"
+          },
+          "prompt": {
+            "zh": "游戏素材",
+            "en": "game asset"
+          }
+        },
+        {
+          "id": "illustration",
+          "label": {
+            "zh": "角色立绘",
+            "en": "character illustration"
+          },
+          "prompt": {
+            "zh": "角色立绘",
+            "en": "character illustration"
+          }
+        },
+        {
+          "id": "concept",
+          "label": {
+            "zh": "概念设计",
+            "en": "concept design"
+          },
+          "prompt": {
+            "zh": "概念设计",
+            "en": "concept design"
+          }
+        },
+        {
+          "id": "sheet",
+          "label": {
+            "zh": "设定集",
+            "en": "design sheet"
+          },
+          "prompt": {
+            "zh": "设定集",
+            "en": "design sheet"
+          }
+        }
+      ],
+      "customizable": true,
+      "order": 80
+    },
+    {
+      "id": "ratio",
+      "sectionId": "output",
+      "type": "single",
+      "label": {
+        "zh": "宽高比",
+        "en": "Aspect ratio"
+      },
+      "options": [
+        {
+          "id": "square",
+          "label": {
+            "zh": "1×1",
+            "en": "1×1 aspect ratio"
+          },
+          "prompt": {
+            "zh": "1×1",
+            "en": "1×1 aspect ratio"
+          }
+        },
+        {
+          "id": "portrait",
+          "label": {
+            "zh": "3×4",
+            "en": "3×4 aspect ratio"
+          },
+          "prompt": {
+            "zh": "3×4",
+            "en": "3×4 aspect ratio"
+          }
+        },
+        {
+          "id": "wide",
+          "label": {
+            "zh": "16×9",
+            "en": "16×9 aspect ratio"
+          },
+          "prompt": {
+            "zh": "16×9",
+            "en": "16×9 aspect ratio"
+          }
+        }
+      ],
+      "customizable": true,
+      "order": 90
+    },
+    {
+      "id": "extra",
+      "sectionId": "output",
+      "type": "text",
+      "label": {
+        "zh": "其他要求",
+        "en": "Extra requirements"
+      },
+      "customizable": true,
+      "order": 100
+    }
+  ],
+  "presets": []
+}

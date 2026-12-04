@@ -1,0 +1,1644 @@
+{
+  "id": "monster",
+  "label": {
+    "zh": "怪物设计",
+    "en": "Creature"
+  },
+  "version": 1,
+  "sections": [
+    {
+      "id": "species",
+      "label": {
+        "zh": "基础原型",
+        "en": "Archetype"
+      }
+    },
+    {
+      "id": "structure",
+      "label": {
+        "zh": "身体结构",
+        "en": "Structure"
+      }
+    },
+    {
+      "id": "head",
+      "label": {
+        "zh": "头部与口器",
+        "en": "Head"
+      }
+    },
+    {
+      "id": "limbs",
+      "label": {
+        "zh": "肢体",
+        "en": "Limbs"
+      }
+    },
+    {
+      "id": "appendages",
+      "label": {
+        "zh": "附属器官",
+        "en": "Appendages"
+      }
+    },
+    {
+      "id": "surface",
+      "label": {
+        "zh": "表皮与元素",
+        "en": "Surface"
+      }
+    },
+    {
+      "id": "behavior",
+      "label": {
+        "zh": "定位与行为",
+        "en": "Behavior"
+      }
+    }
+  ],
+  "attributes": [
+    {
+      "id": "species",
+      "sectionId": "species",
+      "type": "single",
+      "label": {
+        "zh": "怪物原型",
+        "en": "Creature archetype"
+      },
+      "options": [
+        {
+          "id": "humanoid",
+          "label": {
+            "zh": "人形怪物",
+            "en": "humanoid monster"
+          },
+          "prompt": {
+            "zh": "人形怪物",
+            "en": "humanoid monster"
+          }
+        },
+        {
+          "id": "beast",
+          "label": {
+            "zh": "兽形怪物",
+            "en": "bestial monster"
+          },
+          "prompt": {
+            "zh": "兽形怪物",
+            "en": "bestial monster"
+          }
+        },
+        {
+          "id": "insect",
+          "label": {
+            "zh": "虫形怪物",
+            "en": "insectoid monster"
+          },
+          "prompt": {
+            "zh": "虫形怪物",
+            "en": "insectoid monster"
+          }
+        },
+        {
+          "id": "dragon",
+          "label": {
+            "zh": "龙形怪物",
+            "en": "draconic monster"
+          },
+          "prompt": {
+            "zh": "龙形怪物",
+            "en": "draconic monster"
+          }
+        },
+        {
+          "id": "plant",
+          "label": {
+            "zh": "植物怪物",
+            "en": "plant creature"
+          },
+          "prompt": {
+            "zh": "植物怪物",
+            "en": "plant creature"
+          }
+        },
+        {
+          "id": "undead",
+          "label": {
+            "zh": "亡灵",
+            "en": "undead creature"
+          },
+          "prompt": {
+            "zh": "亡灵",
+            "en": "undead creature"
+          }
+        },
+        {
+          "id": "elemental",
+          "label": {
+            "zh": "元素生物",
+            "en": "elemental creature"
+          },
+          "prompt": {
+            "zh": "元素生物",
+            "en": "elemental creature"
+          }
+        },
+        {
+          "id": "amorphous",
+          "label": {
+            "zh": "无定形生物",
+            "en": "amorphous creature"
+          },
+          "prompt": {
+            "zh": "无定形生物",
+            "en": "amorphous creature"
+          }
+        }
+      ],
+      "customizable": true,
+      "order": 0
+    },
+    {
+      "id": "structure",
+      "sectionId": "structure",
+      "type": "single",
+      "label": {
+        "zh": "身体结构",
+        "en": "Body structure"
+      },
+      "options": [
+        {
+          "id": "biped",
+          "label": {
+            "zh": "双足",
+            "en": "bipedal"
+          },
+          "prompt": {
+            "zh": "双足",
+            "en": "bipedal"
+          }
+        },
+        {
+          "id": "quadruped",
+          "label": {
+            "zh": "四足",
+            "en": "quadrupedal"
+          },
+          "prompt": {
+            "zh": "四足",
+            "en": "quadrupedal"
+          }
+        },
+        {
+          "id": "multi",
+          "label": {
+            "zh": "多足",
+            "en": "multi-legged"
+          },
+          "prompt": {
+            "zh": "多足",
+            "en": "multi-legged"
+          }
+        },
+        {
+          "id": "snake",
+          "label": {
+            "zh": "蛇形",
+            "en": "serpentine"
+          },
+          "prompt": {
+            "zh": "蛇形",
+            "en": "serpentine"
+          }
+        },
+        {
+          "id": "float",
+          "label": {
+            "zh": "漂浮",
+            "en": "floating"
+          },
+          "prompt": {
+            "zh": "漂浮",
+            "en": "floating"
+          }
+        }
+      ],
+      "customizable": true,
+      "visibleWhen": {
+        "not": {
+          "field": "species",
+          "equals": "amorphous"
+        }
+      },
+      "conflicts": [
+        {
+          "when": {
+            "and": [
+              {
+                "field": "structure",
+                "equals": "biped"
+              },
+              {
+                "field": "limbCount",
+                "in": [
+                  0,
+                  1,
+                  3
+                ]
+              }
+            ]
+          },
+          "message": {
+            "zh": "双足结构与当前肢体数量可能冲突",
+            "en": "Bipedal structure may conflict with limb count"
+          }
+        }
+      ],
+      "order": 10
+    },
+    {
+      "id": "scale",
+      "sectionId": "structure",
+      "type": "slider",
+      "label": {
+        "zh": "体积",
+        "en": "Scale"
+      },
+      "range": {
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "words": [
+        {
+          "zh": "非常小型",
+          "en": "very small creature"
+        },
+        {
+          "zh": "小型",
+          "en": "small creature"
+        },
+        {
+          "zh": "",
+          "en": ""
+        },
+        {
+          "zh": "巨型",
+          "en": "giant creature"
+        },
+        {
+          "zh": "非常巨型",
+          "en": "very giant creature"
+        }
+      ],
+      "order": 20
+    },
+    {
+      "id": "bulk",
+      "sectionId": "structure",
+      "type": "slider",
+      "label": {
+        "zh": "躯干比例",
+        "en": "Bulk"
+      },
+      "range": {
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "words": [
+        {
+          "zh": "非常纤长躯干",
+          "en": "very slender torso"
+        },
+        {
+          "zh": "纤长躯干",
+          "en": "slender torso"
+        },
+        {
+          "zh": "",
+          "en": ""
+        },
+        {
+          "zh": "厚重躯干",
+          "en": "massive torso"
+        },
+        {
+          "zh": "非常厚重躯干",
+          "en": "very massive torso"
+        }
+      ],
+      "visibleWhen": {
+        "not": {
+          "field": "species",
+          "equals": "amorphous"
+        }
+      },
+      "order": 30
+    },
+    {
+      "id": "skeleton",
+      "sectionId": "structure",
+      "type": "single",
+      "label": {
+        "zh": "躯干结构",
+        "en": "Torso structure"
+      },
+      "options": [
+        {
+          "id": "muscle",
+          "label": {
+            "zh": "发达肌肉",
+            "en": "muscular torso"
+          },
+          "prompt": {
+            "zh": "发达肌肉",
+            "en": "muscular torso"
+          }
+        },
+        {
+          "id": "bone",
+          "label": {
+            "zh": "外露骨骼",
+            "en": "exposed skeleton"
+          },
+          "prompt": {
+            "zh": "外露骨骼",
+            "en": "exposed skeleton"
+          }
+        },
+        {
+          "id": "armor",
+          "label": {
+            "zh": "外骨骼",
+            "en": "exoskeleton"
+          },
+          "prompt": {
+            "zh": "外骨骼",
+            "en": "exoskeleton"
+          }
+        },
+        {
+          "id": "soft",
+          "label": {
+            "zh": "柔软躯干",
+            "en": "soft body"
+          },
+          "prompt": {
+            "zh": "柔软躯干",
+            "en": "soft body"
+          }
+        }
+      ],
+      "customizable": true,
+      "visibleWhen": {
+        "not": {
+          "field": "species",
+          "equals": "amorphous"
+        }
+      },
+      "order": 40
+    },
+    {
+      "id": "headCount",
+      "sectionId": "head",
+      "type": "number",
+      "label": {
+        "zh": "头部数量",
+        "en": "Head count"
+      },
+      "customizable": true,
+      "range": {
+        "min": 0,
+        "max": 12,
+        "step": 1
+      },
+      "visibleWhen": {
+        "not": {
+          "field": "species",
+          "equals": "amorphous"
+        }
+      },
+      "order": 50
+    },
+    {
+      "id": "headShape",
+      "sectionId": "head",
+      "type": "single",
+      "label": {
+        "zh": "头部形状",
+        "en": "Head shape"
+      },
+      "options": [
+        {
+          "id": "wolf",
+          "label": {
+            "zh": "狼形头",
+            "en": "wolf-like head"
+          },
+          "prompt": {
+            "zh": "狼形头",
+            "en": "wolf-like head"
+          }
+        },
+        {
+          "id": "reptile",
+          "label": {
+            "zh": "爬行类头",
+            "en": "reptilian head"
+          },
+          "prompt": {
+            "zh": "爬行类头",
+            "en": "reptilian head"
+          }
+        },
+        {
+          "id": "skull",
+          "label": {
+            "zh": "骷髅头",
+            "en": "skull-like head"
+          },
+          "prompt": {
+            "zh": "骷髅头",
+            "en": "skull-like head"
+          }
+        },
+        {
+          "id": "insect",
+          "label": {
+            "zh": "昆虫头",
+            "en": "insect head"
+          },
+          "prompt": {
+            "zh": "昆虫头",
+            "en": "insect head"
+          }
+        },
+        {
+          "id": "human",
+          "label": {
+            "zh": "类人头",
+            "en": "humanoid head"
+          },
+          "prompt": {
+            "zh": "类人头",
+            "en": "humanoid head"
+          }
+        }
+      ],
+      "customizable": true,
+      "visibleWhen": {
+        "not": {
+          "field": "species",
+          "equals": "amorphous"
+        }
+      },
+      "order": 60
+    },
+    {
+      "id": "eyeCount",
+      "sectionId": "head",
+      "type": "number",
+      "label": {
+        "zh": "眼睛数量",
+        "en": "Eye count"
+      },
+      "customizable": true,
+      "range": {
+        "min": 0,
+        "max": 24,
+        "step": 1
+      },
+      "order": 70
+    },
+    {
+      "id": "monsterEye",
+      "sectionId": "head",
+      "type": "single",
+      "label": {
+        "zh": "眼睛形状",
+        "en": "Eye shape"
+      },
+      "options": [
+        {
+          "id": "slit",
+          "label": {
+            "zh": "竖瞳",
+            "en": "slit pupils"
+          },
+          "prompt": {
+            "zh": "竖瞳",
+            "en": "slit pupils"
+          }
+        },
+        {
+          "id": "compound",
+          "label": {
+            "zh": "复眼",
+            "en": "compound eyes"
+          },
+          "prompt": {
+            "zh": "复眼",
+            "en": "compound eyes"
+          }
+        },
+        {
+          "id": "glow",
+          "label": {
+            "zh": "发光眼",
+            "en": "glowing eyes"
+          },
+          "prompt": {
+            "zh": "发光眼",
+            "en": "glowing eyes"
+          }
+        },
+        {
+          "id": "void",
+          "label": {
+            "zh": "空洞眼",
+            "en": "empty eye sockets"
+          },
+          "prompt": {
+            "zh": "空洞眼",
+            "en": "empty eye sockets"
+          }
+        }
+      ],
+      "customizable": true,
+      "order": 80
+    },
+    {
+      "id": "mouth",
+      "sectionId": "head",
+      "type": "single",
+      "label": {
+        "zh": "口器",
+        "en": "Mouth"
+      },
+      "options": [
+        {
+          "id": "fang",
+          "label": {
+            "zh": "獠牙口",
+            "en": "fang-filled maw"
+          },
+          "prompt": {
+            "zh": "獠牙口",
+            "en": "fang-filled maw"
+          }
+        },
+        {
+          "id": "beak",
+          "label": {
+            "zh": "鸟喙",
+            "en": "beak"
+          },
+          "prompt": {
+            "zh": "鸟喙",
+            "en": "beak"
+          }
+        },
+        {
+          "id": "mandible",
+          "label": {
+            "zh": "昆虫颚",
+            "en": "mandibles"
+          },
+          "prompt": {
+            "zh": "昆虫颚",
+            "en": "mandibles"
+          }
+        },
+        {
+          "id": "none",
+          "label": {
+            "zh": "无口器",
+            "en": "mouthless"
+          },
+          "prompt": {
+            "zh": "无口器",
+            "en": "mouthless"
+          }
+        }
+      ],
+      "customizable": true,
+      "visibleWhen": {
+        "not": {
+          "field": "species",
+          "equals": "amorphous"
+        }
+      },
+      "order": 90
+    },
+    {
+      "id": "teeth",
+      "sectionId": "head",
+      "type": "single",
+      "label": {
+        "zh": "牙齿",
+        "en": "Teeth"
+      },
+      "options": [
+        {
+          "id": "sharp",
+          "label": {
+            "zh": "尖牙",
+            "en": "sharp teeth"
+          },
+          "prompt": {
+            "zh": "尖牙",
+            "en": "sharp teeth"
+          }
+        },
+        {
+          "id": "jagged",
+          "label": {
+            "zh": "锯齿",
+            "en": "jagged teeth"
+          },
+          "prompt": {
+            "zh": "锯齿",
+            "en": "jagged teeth"
+          }
+        },
+        {
+          "id": "none",
+          "label": {
+            "zh": "无牙",
+            "en": "toothless"
+          },
+          "prompt": {
+            "zh": "无牙",
+            "en": "toothless"
+          }
+        }
+      ],
+      "customizable": true,
+      "visibleWhen": {
+        "and": [
+          {
+            "not": {
+              "field": "species",
+              "equals": "amorphous"
+            }
+          },
+          {
+            "not": {
+              "field": "mouth",
+              "equals": "none"
+            }
+          }
+        ]
+      },
+      "order": 100
+    },
+    {
+      "id": "limbCount",
+      "sectionId": "limbs",
+      "type": "number",
+      "label": {
+        "zh": "肢体数量",
+        "en": "Limb count"
+      },
+      "customizable": true,
+      "range": {
+        "min": 0,
+        "max": 24,
+        "step": 1
+      },
+      "visibleWhen": {
+        "not": {
+          "field": "species",
+          "equals": "amorphous"
+        }
+      },
+      "order": 110
+    },
+    {
+      "id": "limbLength",
+      "sectionId": "limbs",
+      "type": "slider",
+      "label": {
+        "zh": "肢体长度",
+        "en": "Limb length"
+      },
+      "range": {
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "words": [
+        {
+          "zh": "非常短肢体",
+          "en": "very short limbs"
+        },
+        {
+          "zh": "短肢体",
+          "en": "short limbs"
+        },
+        {
+          "zh": "",
+          "en": ""
+        },
+        {
+          "zh": "长肢体",
+          "en": "long limbs"
+        },
+        {
+          "zh": "非常长肢体",
+          "en": "very long limbs"
+        }
+      ],
+      "visibleWhen": {
+        "not": {
+          "field": "species",
+          "equals": "amorphous"
+        }
+      },
+      "order": 120
+    },
+    {
+      "id": "joint",
+      "sectionId": "limbs",
+      "type": "single",
+      "label": {
+        "zh": "关节",
+        "en": "Joint"
+      },
+      "options": [
+        {
+          "id": "forward",
+          "label": {
+            "zh": "前弯关节",
+            "en": "forward-bending joints"
+          },
+          "prompt": {
+            "zh": "前弯关节",
+            "en": "forward-bending joints"
+          }
+        },
+        {
+          "id": "reverse",
+          "label": {
+            "zh": "反关节",
+            "en": "reverse joints"
+          },
+          "prompt": {
+            "zh": "反关节",
+            "en": "reverse joints"
+          }
+        },
+        {
+          "id": "segmented",
+          "label": {
+            "zh": "分节关节",
+            "en": "segmented joints"
+          },
+          "prompt": {
+            "zh": "分节关节",
+            "en": "segmented joints"
+          }
+        }
+      ],
+      "customizable": true,
+      "visibleWhen": {
+        "not": {
+          "field": "species",
+          "equals": "amorphous"
+        }
+      },
+      "order": 130
+    },
+    {
+      "id": "claw",
+      "sectionId": "limbs",
+      "type": "single",
+      "label": {
+        "zh": "爪形",
+        "en": "Claws"
+      },
+      "options": [
+        {
+          "id": "talon",
+          "label": {
+            "zh": "鸟爪",
+            "en": "talons"
+          },
+          "prompt": {
+            "zh": "鸟爪",
+            "en": "talons"
+          }
+        },
+        {
+          "id": "hook",
+          "label": {
+            "zh": "钩爪",
+            "en": "hooked claws"
+          },
+          "prompt": {
+            "zh": "钩爪",
+            "en": "hooked claws"
+          }
+        },
+        {
+          "id": "pincer",
+          "label": {
+            "zh": "钳爪",
+            "en": "pincers"
+          },
+          "prompt": {
+            "zh": "钳爪",
+            "en": "pincers"
+          }
+        },
+        {
+          "id": "none",
+          "label": {
+            "zh": "无爪",
+            "en": "clawless"
+          },
+          "prompt": {
+            "zh": "无爪",
+            "en": "clawless"
+          }
+        }
+      ],
+      "customizable": true,
+      "visibleWhen": {
+        "not": {
+          "field": "species",
+          "equals": "amorphous"
+        }
+      },
+      "order": 140
+    },
+    {
+      "id": "horn",
+      "sectionId": "appendages",
+      "type": "single",
+      "label": {
+        "zh": "角",
+        "en": "Horns"
+      },
+      "options": [
+        {
+          "id": "none",
+          "label": {
+            "zh": "无角",
+            "en": "hornless"
+          },
+          "prompt": {
+            "zh": "无角",
+            "en": "hornless"
+          }
+        },
+        {
+          "id": "curved",
+          "label": {
+            "zh": "弯角",
+            "en": "curved horns"
+          },
+          "prompt": {
+            "zh": "弯角",
+            "en": "curved horns"
+          }
+        },
+        {
+          "id": "straight",
+          "label": {
+            "zh": "直角",
+            "en": "straight horns"
+          },
+          "prompt": {
+            "zh": "直角",
+            "en": "straight horns"
+          }
+        },
+        {
+          "id": "antler",
+          "label": {
+            "zh": "鹿角",
+            "en": "antlers"
+          },
+          "prompt": {
+            "zh": "鹿角",
+            "en": "antlers"
+          }
+        }
+      ],
+      "customizable": true,
+      "visibleWhen": {
+        "not": {
+          "field": "species",
+          "equals": "amorphous"
+        }
+      },
+      "order": 150
+    },
+    {
+      "id": "wingShape",
+      "sectionId": "appendages",
+      "type": "single",
+      "label": {
+        "zh": "翅膀",
+        "en": "Wings"
+      },
+      "options": [
+        {
+          "id": "none",
+          "label": {
+            "zh": "无翅",
+            "en": "wingless"
+          },
+          "prompt": {
+            "zh": "无翅",
+            "en": "wingless"
+          }
+        },
+        {
+          "id": "bat",
+          "label": {
+            "zh": "蝙蝠翼",
+            "en": "bat-like membranous wings"
+          },
+          "prompt": {
+            "zh": "蝙蝠翼",
+            "en": "bat-like membranous wings"
+          }
+        },
+        {
+          "id": "feather",
+          "label": {
+            "zh": "羽翼",
+            "en": "feathered wings"
+          },
+          "prompt": {
+            "zh": "羽翼",
+            "en": "feathered wings"
+          }
+        },
+        {
+          "id": "insect",
+          "label": {
+            "zh": "虫翼",
+            "en": "insect wings"
+          },
+          "prompt": {
+            "zh": "虫翼",
+            "en": "insect wings"
+          }
+        },
+        {
+          "id": "energy",
+          "label": {
+            "zh": "能量翼",
+            "en": "energy wings"
+          },
+          "prompt": {
+            "zh": "能量翼",
+            "en": "energy wings"
+          }
+        }
+      ],
+      "customizable": true,
+      "visibleWhen": {
+        "not": {
+          "field": "species",
+          "equals": "amorphous"
+        }
+      },
+      "order": 160
+    },
+    {
+      "id": "tail",
+      "sectionId": "appendages",
+      "type": "single",
+      "label": {
+        "zh": "尾巴",
+        "en": "Tail"
+      },
+      "options": [
+        {
+          "id": "none",
+          "label": {
+            "zh": "无尾",
+            "en": "tailless"
+          },
+          "prompt": {
+            "zh": "无尾",
+            "en": "tailless"
+          }
+        },
+        {
+          "id": "long",
+          "label": {
+            "zh": "长尾",
+            "en": "long tail"
+          },
+          "prompt": {
+            "zh": "长尾",
+            "en": "long tail"
+          }
+        },
+        {
+          "id": "spike",
+          "label": {
+            "zh": "尖刺尾",
+            "en": "spiked tail"
+          },
+          "prompt": {
+            "zh": "尖刺尾",
+            "en": "spiked tail"
+          }
+        },
+        {
+          "id": "scorpion",
+          "label": {
+            "zh": "蝎尾",
+            "en": "scorpion tail"
+          },
+          "prompt": {
+            "zh": "蝎尾",
+            "en": "scorpion tail"
+          }
+        }
+      ],
+      "customizable": true,
+      "visibleWhen": {
+        "not": {
+          "field": "species",
+          "equals": "amorphous"
+        }
+      },
+      "order": 170
+    },
+    {
+      "id": "tentacles",
+      "sectionId": "appendages",
+      "type": "number",
+      "label": {
+        "zh": "触手数量",
+        "en": "Tentacle count"
+      },
+      "customizable": true,
+      "range": {
+        "min": 0,
+        "max": 32,
+        "step": 1
+      },
+      "order": 180
+    },
+    {
+      "id": "spikes",
+      "sectionId": "appendages",
+      "type": "single",
+      "label": {
+        "zh": "背部附属结构",
+        "en": "Back features"
+      },
+      "options": [
+        {
+          "id": "none",
+          "label": {
+            "zh": "无背刺",
+            "en": "no dorsal spikes"
+          },
+          "prompt": {
+            "zh": "无背刺",
+            "en": "no dorsal spikes"
+          }
+        },
+        {
+          "id": "spine",
+          "label": {
+            "zh": "背刺",
+            "en": "dorsal spikes"
+          },
+          "prompt": {
+            "zh": "背刺",
+            "en": "dorsal spikes"
+          }
+        },
+        {
+          "id": "crystal",
+          "label": {
+            "zh": "晶体突起",
+            "en": "crystal protrusions"
+          },
+          "prompt": {
+            "zh": "晶体突起",
+            "en": "crystal protrusions"
+          }
+        }
+      ],
+      "customizable": true,
+      "visibleWhen": {
+        "not": {
+          "field": "species",
+          "equals": "amorphous"
+        }
+      },
+      "order": 190
+    },
+    {
+      "id": "surface",
+      "sectionId": "surface",
+      "type": "single",
+      "label": {
+        "zh": "表皮材质",
+        "en": "Surface"
+      },
+      "options": [
+        {
+          "id": "fur",
+          "label": {
+            "zh": "毛发",
+            "en": "fur"
+          },
+          "prompt": {
+            "zh": "毛发",
+            "en": "fur"
+          }
+        },
+        {
+          "id": "scale",
+          "label": {
+            "zh": "鳞片",
+            "en": "scales"
+          },
+          "prompt": {
+            "zh": "鳞片",
+            "en": "scales"
+          }
+        },
+        {
+          "id": "shell",
+          "label": {
+            "zh": "甲壳",
+            "en": "chitin shell"
+          },
+          "prompt": {
+            "zh": "甲壳",
+            "en": "chitin shell"
+          }
+        },
+        {
+          "id": "stone",
+          "label": {
+            "zh": "岩石",
+            "en": "rock skin"
+          },
+          "prompt": {
+            "zh": "岩石",
+            "en": "rock skin"
+          }
+        },
+        {
+          "id": "metal",
+          "label": {
+            "zh": "金属",
+            "en": "metallic surface"
+          },
+          "prompt": {
+            "zh": "金属",
+            "en": "metallic surface"
+          }
+        },
+        {
+          "id": "crystal",
+          "label": {
+            "zh": "晶体",
+            "en": "crystalline surface"
+          },
+          "prompt": {
+            "zh": "晶体",
+            "en": "crystalline surface"
+          }
+        },
+        {
+          "id": "slime",
+          "label": {
+            "zh": "黏液",
+            "en": "slimy surface"
+          },
+          "prompt": {
+            "zh": "黏液",
+            "en": "slimy surface"
+          }
+        },
+        {
+          "id": "bark",
+          "label": {
+            "zh": "树皮",
+            "en": "bark"
+          },
+          "prompt": {
+            "zh": "树皮",
+            "en": "bark"
+          }
+        }
+      ],
+      "customizable": true,
+      "order": 200
+    },
+    {
+      "id": "marks",
+      "sectionId": "surface",
+      "type": "multi",
+      "label": {
+        "zh": "纹路",
+        "en": "Markings"
+      },
+      "options": [
+        {
+          "id": "stripe",
+          "label": {
+            "zh": "条纹",
+            "en": "stripes"
+          },
+          "prompt": {
+            "zh": "条纹",
+            "en": "stripes"
+          }
+        },
+        {
+          "id": "spots",
+          "label": {
+            "zh": "斑点",
+            "en": "spots"
+          },
+          "prompt": {
+            "zh": "斑点",
+            "en": "spots"
+          }
+        },
+        {
+          "id": "runes",
+          "label": {
+            "zh": "符文",
+            "en": "runic markings"
+          },
+          "prompt": {
+            "zh": "符文",
+            "en": "runic markings"
+          }
+        },
+        {
+          "id": "crack",
+          "label": {
+            "zh": "裂纹",
+            "en": "cracked surface"
+          },
+          "prompt": {
+            "zh": "裂纹",
+            "en": "cracked surface"
+          }
+        }
+      ],
+      "customizable": true,
+      "order": 210
+    },
+    {
+      "id": "element",
+      "sectionId": "surface",
+      "type": "single",
+      "label": {
+        "zh": "元素",
+        "en": "Element"
+      },
+      "options": [
+        {
+          "id": "fire",
+          "label": {
+            "zh": "火焰",
+            "en": "fire"
+          },
+          "prompt": {
+            "zh": "火焰",
+            "en": "fire"
+          }
+        },
+        {
+          "id": "ice",
+          "label": {
+            "zh": "寒冰",
+            "en": "ice"
+          },
+          "prompt": {
+            "zh": "寒冰",
+            "en": "ice"
+          }
+        },
+        {
+          "id": "lightning",
+          "label": {
+            "zh": "雷电",
+            "en": "lightning"
+          },
+          "prompt": {
+            "zh": "雷电",
+            "en": "lightning"
+          }
+        },
+        {
+          "id": "earth",
+          "label": {
+            "zh": "岩土",
+            "en": "earth"
+          },
+          "prompt": {
+            "zh": "岩土",
+            "en": "earth"
+          }
+        },
+        {
+          "id": "wood",
+          "label": {
+            "zh": "木系",
+            "en": "plant energy"
+          },
+          "prompt": {
+            "zh": "木系",
+            "en": "plant energy"
+          }
+        },
+        {
+          "id": "dark",
+          "label": {
+            "zh": "暗影",
+            "en": "shadow energy"
+          },
+          "prompt": {
+            "zh": "暗影",
+            "en": "shadow energy"
+          }
+        }
+      ],
+      "customizable": true,
+      "order": 220
+    },
+    {
+      "id": "corruption",
+      "sectionId": "surface",
+      "type": "slider",
+      "label": {
+        "zh": "腐化程度",
+        "en": "Corruption"
+      },
+      "range": {
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "words": [
+        {
+          "zh": "非常轻微腐化",
+          "en": "very slight corruption"
+        },
+        {
+          "zh": "轻微腐化",
+          "en": "slight corruption"
+        },
+        {
+          "zh": "",
+          "en": ""
+        },
+        {
+          "zh": "严重腐化",
+          "en": "severe corruption"
+        },
+        {
+          "zh": "非常严重腐化",
+          "en": "very severe corruption"
+        }
+      ],
+      "order": 230
+    },
+    {
+      "id": "glow",
+      "sectionId": "surface",
+      "type": "color",
+      "label": {
+        "zh": "发光颜色",
+        "en": "Glow color"
+      },
+      "customizable": true,
+      "order": 240
+    },
+    {
+      "id": "rank",
+      "sectionId": "behavior",
+      "type": "single",
+      "label": {
+        "zh": "怪物定位",
+        "en": "Rank"
+      },
+      "options": [
+        {
+          "id": "normal",
+          "label": {
+            "zh": "普通怪",
+            "en": "common monster"
+          },
+          "prompt": {
+            "zh": "普通怪",
+            "en": "common monster"
+          }
+        },
+        {
+          "id": "elite",
+          "label": {
+            "zh": "精英怪",
+            "en": "elite monster"
+          },
+          "prompt": {
+            "zh": "精英怪",
+            "en": "elite monster"
+          }
+        },
+        {
+          "id": "boss",
+          "label": {
+            "zh": "首领",
+            "en": "boss creature"
+          },
+          "prompt": {
+            "zh": "首领",
+            "en": "boss creature"
+          }
+        },
+        {
+          "id": "summon",
+          "label": {
+            "zh": "召唤物",
+            "en": "summoned creature"
+          },
+          "prompt": {
+            "zh": "召唤物",
+            "en": "summoned creature"
+          }
+        }
+      ],
+      "customizable": true,
+      "order": 250
+    },
+    {
+      "id": "mood",
+      "sectionId": "behavior",
+      "type": "single",
+      "label": {
+        "zh": "气质",
+        "en": "Mood"
+      },
+      "options": [
+        {
+          "id": "fierce",
+          "label": {
+            "zh": "凶猛",
+            "en": "fierce"
+          },
+          "prompt": {
+            "zh": "凶猛",
+            "en": "fierce"
+          }
+        },
+        {
+          "id": "gentle",
+          "label": {
+            "zh": "温顺",
+            "en": "gentle"
+          },
+          "prompt": {
+            "zh": "温顺",
+            "en": "gentle"
+          }
+        },
+        {
+          "id": "eerie",
+          "label": {
+            "zh": "诡异",
+            "en": "eerie"
+          },
+          "prompt": {
+            "zh": "诡异",
+            "en": "eerie"
+          }
+        },
+        {
+          "id": "majestic",
+          "label": {
+            "zh": "威严",
+            "en": "majestic"
+          },
+          "prompt": {
+            "zh": "威严",
+            "en": "majestic"
+          }
+        }
+      ],
+      "customizable": true,
+      "order": 260
+    },
+    {
+      "id": "attack",
+      "sectionId": "behavior",
+      "type": "multi",
+      "label": {
+        "zh": "动作及攻击",
+        "en": "Attack"
+      },
+      "options": [
+        {
+          "id": "charge",
+          "label": {
+            "zh": "冲撞",
+            "en": "charging"
+          },
+          "prompt": {
+            "zh": "冲撞",
+            "en": "charging"
+          }
+        },
+        {
+          "id": "bite",
+          "label": {
+            "zh": "撕咬",
+            "en": "biting"
+          },
+          "prompt": {
+            "zh": "撕咬",
+            "en": "biting"
+          }
+        },
+        {
+          "id": "claw",
+          "label": {
+            "zh": "爪击",
+            "en": "claw attack"
+          },
+          "prompt": {
+            "zh": "爪击",
+            "en": "claw attack"
+          }
+        },
+        {
+          "id": "cast",
+          "label": {
+            "zh": "施法",
+            "en": "spellcasting"
+          },
+          "prompt": {
+            "zh": "施法",
+            "en": "spellcasting"
+          }
+        },
+        {
+          "id": "idle",
+          "label": {
+            "zh": "待机",
+            "en": "idle stance"
+          },
+          "prompt": {
+            "zh": "待机",
+            "en": "idle stance"
+          }
+        }
+      ],
+      "customizable": true,
+      "order": 270
+    }
+  ],
+  "presets": [
+    {
+      "id": "dragon",
+      "label": {
+        "zh": "火焰龙",
+        "en": "Fire dragon"
+      },
+      "values": {
+        "species": "dragon",
+        "structure": "quadruped",
+        "wingShape": "bat",
+        "surface": "scale",
+        "element": "fire",
+        "rank": "boss",
+        "style": "concept"
+      }
+    },
+    {
+      "id": "golem",
+      "label": {
+        "zh": "岩石傀儡",
+        "en": "Stone golem"
+      },
+      "values": {
+        "species": "elemental",
+        "structure": "biped",
+        "surface": "stone",
+        "element": "earth",
+        "rank": "elite"
+      }
+    }
+  ]
+}

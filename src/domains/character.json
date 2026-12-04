@@ -1,0 +1,2835 @@
+{
+  "id": "character",
+  "label": {
+    "zh": "人物设计",
+    "en": "Character"
+  },
+  "version": 1,
+  "sections": [
+    {
+      "id": "identity",
+      "label": {
+        "zh": "基础身份",
+        "en": "Identity"
+      }
+    },
+    {
+      "id": "face",
+      "label": {
+        "zh": "脸部轮廓",
+        "en": "Face"
+      }
+    },
+    {
+      "id": "eyes",
+      "label": {
+        "zh": "眼睛",
+        "en": "Eyes"
+      }
+    },
+    {
+      "id": "brows",
+      "label": {
+        "zh": "眉毛",
+        "en": "Brows"
+      }
+    },
+    {
+      "id": "nose",
+      "label": {
+        "zh": "鼻子",
+        "en": "Nose"
+      }
+    },
+    {
+      "id": "mouth",
+      "label": {
+        "zh": "嘴巴",
+        "en": "Mouth"
+      }
+    },
+    {
+      "id": "ears",
+      "label": {
+        "zh": "耳朵",
+        "en": "Ears"
+      }
+    },
+    {
+      "id": "hair",
+      "label": {
+        "zh": "毛发",
+        "en": "Hair"
+      }
+    },
+    {
+      "id": "skin",
+      "label": {
+        "zh": "皮肤",
+        "en": "Skin"
+      }
+    },
+    {
+      "id": "body",
+      "label": {
+        "zh": "全身形态",
+        "en": "Body"
+      }
+    },
+    {
+      "id": "outfit",
+      "label": {
+        "zh": "服饰装备",
+        "en": "Outfit"
+      }
+    },
+    {
+      "id": "pose",
+      "label": {
+        "zh": "神态动作",
+        "en": "Pose"
+      }
+    }
+  ],
+  "attributes": [
+    {
+      "id": "gender",
+      "sectionId": "identity",
+      "type": "single",
+      "label": {
+        "zh": "性别",
+        "en": "Gender"
+      },
+      "options": [
+        {
+          "id": "woman",
+          "label": {
+            "zh": "女性",
+            "en": "woman"
+          },
+          "prompt": {
+            "zh": "女性",
+            "en": "woman"
+          }
+        },
+        {
+          "id": "man",
+          "label": {
+            "zh": "男性",
+            "en": "man"
+          },
+          "prompt": {
+            "zh": "男性",
+            "en": "man"
+          }
+        },
+        {
+          "id": "nonbinary",
+          "label": {
+            "zh": "非二元",
+            "en": "nonbinary person"
+          },
+          "prompt": {
+            "zh": "非二元",
+            "en": "nonbinary person"
+          }
+        }
+      ],
+      "customizable": true,
+      "order": 0
+    },
+    {
+      "id": "age",
+      "sectionId": "identity",
+      "type": "single",
+      "label": {
+        "zh": "年龄段",
+        "en": "Age"
+      },
+      "options": [
+        {
+          "id": "child",
+          "label": {
+            "zh": "儿童",
+            "en": "child"
+          },
+          "prompt": {
+            "zh": "儿童",
+            "en": "child"
+          }
+        },
+        {
+          "id": "teen",
+          "label": {
+            "zh": "青少年",
+            "en": "teenager"
+          },
+          "prompt": {
+            "zh": "青少年",
+            "en": "teenager"
+          }
+        },
+        {
+          "id": "adult",
+          "label": {
+            "zh": "成年人",
+            "en": "adult"
+          },
+          "prompt": {
+            "zh": "成年人",
+            "en": "adult"
+          }
+        },
+        {
+          "id": "middle",
+          "label": {
+            "zh": "中年",
+            "en": "middle-aged adult"
+          },
+          "prompt": {
+            "zh": "中年",
+            "en": "middle-aged adult"
+          }
+        },
+        {
+          "id": "senior",
+          "label": {
+            "zh": "老年",
+            "en": "older adult"
+          },
+          "prompt": {
+            "zh": "老年",
+            "en": "older adult"
+          }
+        }
+      ],
+      "customizable": true,
+      "order": 10
+    },
+    {
+      "id": "heightCm",
+      "sectionId": "identity",
+      "type": "number",
+      "label": {
+        "zh": "身高（厘米）",
+        "en": "Height (cm)"
+      },
+      "customizable": true,
+      "range": {
+        "min": 40,
+        "max": 300,
+        "step": 1
+      },
+      "order": 20
+    },
+    {
+      "id": "build",
+      "sectionId": "body",
+      "type": "single",
+      "label": {
+        "zh": "体型",
+        "en": "Build"
+      },
+      "options": [
+        {
+          "id": "slim",
+          "label": {
+            "zh": "纤细",
+            "en": "slender build"
+          },
+          "prompt": {
+            "zh": "纤细",
+            "en": "slender build"
+          }
+        },
+        {
+          "id": "average",
+          "label": {
+            "zh": "匀称",
+            "en": "balanced build"
+          },
+          "prompt": {
+            "zh": "匀称",
+            "en": "balanced build"
+          }
+        },
+        {
+          "id": "athletic",
+          "label": {
+            "zh": "健美",
+            "en": "athletic build"
+          },
+          "prompt": {
+            "zh": "健美",
+            "en": "athletic build"
+          }
+        },
+        {
+          "id": "muscular",
+          "label": {
+            "zh": "强壮",
+            "en": "muscular build"
+          },
+          "prompt": {
+            "zh": "强壮",
+            "en": "muscular build"
+          }
+        },
+        {
+          "id": "stocky",
+          "label": {
+            "zh": "敦实",
+            "en": "stocky build"
+          },
+          "prompt": {
+            "zh": "敦实",
+            "en": "stocky build"
+          }
+        },
+        {
+          "id": "full",
+          "label": {
+            "zh": "丰满",
+            "en": "full build"
+          },
+          "prompt": {
+            "zh": "丰满",
+            "en": "full build"
+          }
+        }
+      ],
+      "customizable": true,
+      "order": 30
+    },
+    {
+      "id": "faceShape",
+      "sectionId": "face",
+      "type": "single",
+      "label": {
+        "zh": "脸型",
+        "en": "Face shape"
+      },
+      "options": [
+        {
+          "id": "oval",
+          "label": {
+            "zh": "鹅蛋脸",
+            "en": "oval face"
+          },
+          "prompt": {
+            "zh": "鹅蛋脸",
+            "en": "oval face"
+          },
+          "parameterValues": {
+            "faceWidth": 50,
+            "faceLength": 50,
+            "jaw": 40
+          }
+        },
+        {
+          "id": "round",
+          "label": {
+            "zh": "圆脸",
+            "en": "round face"
+          },
+          "prompt": {
+            "zh": "圆脸",
+            "en": "round face"
+          },
+          "parameterValues": {
+            "faceWidth": 75,
+            "faceLength": 25,
+            "jaw": 55
+          }
+        },
+        {
+          "id": "square",
+          "label": {
+            "zh": "方脸",
+            "en": "square face"
+          },
+          "prompt": {
+            "zh": "方脸",
+            "en": "square face"
+          },
+          "parameterValues": {
+            "faceWidth": 65,
+            "faceLength": 45,
+            "jaw": 85
+          }
+        },
+        {
+          "id": "heart",
+          "label": {
+            "zh": "瓜子脸",
+            "en": "heart-shaped face"
+          },
+          "prompt": {
+            "zh": "瓜子脸",
+            "en": "heart-shaped face"
+          },
+          "parameterValues": {
+            "faceWidth": 65,
+            "faceLength": 55,
+            "jaw": 15
+          }
+        },
+        {
+          "id": "long",
+          "label": {
+            "zh": "长脸",
+            "en": "long face"
+          },
+          "prompt": {
+            "zh": "长脸",
+            "en": "long face"
+          },
+          "parameterValues": {
+            "faceWidth": 28,
+            "faceLength": 80,
+            "jaw": 45
+          }
+        }
+      ],
+      "customizable": true,
+      "order": 40
+    },
+    {
+      "id": "faceWidth",
+      "sectionId": "face",
+      "type": "slider",
+      "label": {
+        "zh": "脸部宽度",
+        "en": "Face width"
+      },
+      "range": {
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "words": [
+        {
+          "zh": "非常窄脸",
+          "en": "very narrow face"
+        },
+        {
+          "zh": "窄脸",
+          "en": "narrow face"
+        },
+        {
+          "zh": "",
+          "en": ""
+        },
+        {
+          "zh": "宽脸",
+          "en": "wide face"
+        },
+        {
+          "zh": "非常宽脸",
+          "en": "very wide face"
+        }
+      ],
+      "order": 50
+    },
+    {
+      "id": "faceLength",
+      "sectionId": "face",
+      "type": "slider",
+      "label": {
+        "zh": "脸部长度",
+        "en": "Face length"
+      },
+      "range": {
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "words": [
+        {
+          "zh": "非常短脸",
+          "en": "very short face"
+        },
+        {
+          "zh": "短脸",
+          "en": "short face"
+        },
+        {
+          "zh": "",
+          "en": ""
+        },
+        {
+          "zh": "长脸",
+          "en": "long face"
+        },
+        {
+          "zh": "非常长脸",
+          "en": "very long face"
+        }
+      ],
+      "order": 60
+    },
+    {
+      "id": "jaw",
+      "sectionId": "face",
+      "type": "slider",
+      "label": {
+        "zh": "下颌宽度",
+        "en": "Jaw"
+      },
+      "range": {
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "words": [
+        {
+          "zh": "非常窄下颌",
+          "en": "very narrow jaw"
+        },
+        {
+          "zh": "窄下颌",
+          "en": "narrow jaw"
+        },
+        {
+          "zh": "",
+          "en": ""
+        },
+        {
+          "zh": "宽下颌",
+          "en": "wide jaw"
+        },
+        {
+          "zh": "非常宽下颌",
+          "en": "very wide jaw"
+        }
+      ],
+      "order": 70
+    },
+    {
+      "id": "forehead",
+      "sectionId": "face",
+      "type": "slider",
+      "label": {
+        "zh": "额头高度",
+        "en": "Forehead"
+      },
+      "range": {
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "words": [
+        {
+          "zh": "非常低额头",
+          "en": "very low forehead"
+        },
+        {
+          "zh": "低额头",
+          "en": "low forehead"
+        },
+        {
+          "zh": "",
+          "en": ""
+        },
+        {
+          "zh": "高额头",
+          "en": "high forehead"
+        },
+        {
+          "zh": "非常高额头",
+          "en": "very high forehead"
+        }
+      ],
+      "order": 80
+    },
+    {
+      "id": "cheek",
+      "sectionId": "face",
+      "type": "slider",
+      "label": {
+        "zh": "颧骨",
+        "en": "Cheekbones"
+      },
+      "range": {
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "words": [
+        {
+          "zh": "非常低颧骨",
+          "en": "very low cheekbones"
+        },
+        {
+          "zh": "低颧骨",
+          "en": "low cheekbones"
+        },
+        {
+          "zh": "",
+          "en": ""
+        },
+        {
+          "zh": "高颧骨",
+          "en": "high cheekbones"
+        },
+        {
+          "zh": "非常高颧骨",
+          "en": "very high cheekbones"
+        }
+      ],
+      "order": 90
+    },
+    {
+      "id": "eyeShape",
+      "sectionId": "eyes",
+      "type": "single",
+      "label": {
+        "zh": "眼型",
+        "en": "Eye shape"
+      },
+      "options": [
+        {
+          "id": "almond",
+          "label": {
+            "zh": "杏眼",
+            "en": "almond eyes"
+          },
+          "prompt": {
+            "zh": "杏眼",
+            "en": "almond eyes"
+          },
+          "parameterValues": {
+            "eyeSize": 50
+          }
+        },
+        {
+          "id": "round",
+          "label": {
+            "zh": "圆眼",
+            "en": "round eyes"
+          },
+          "prompt": {
+            "zh": "圆眼",
+            "en": "round eyes"
+          },
+          "parameterValues": {
+            "eyeSize": 78
+          }
+        },
+        {
+          "id": "phoenix",
+          "label": {
+            "zh": "丹凤眼",
+            "en": "upturned slender eyes"
+          },
+          "prompt": {
+            "zh": "丹凤眼",
+            "en": "upturned slender eyes"
+          },
+          "parameterValues": {
+            "eyeSize": 38
+          }
+        },
+        {
+          "id": "hooded",
+          "label": {
+            "zh": "内双眼",
+            "en": "hooded eyes"
+          },
+          "prompt": {
+            "zh": "内双眼",
+            "en": "hooded eyes"
+          },
+          "parameterValues": {
+            "eyeSize": 32
+          }
+        },
+        {
+          "id": "down",
+          "label": {
+            "zh": "下垂眼",
+            "en": "downturned eyes"
+          },
+          "prompt": {
+            "zh": "下垂眼",
+            "en": "downturned eyes"
+          },
+          "parameterValues": {
+            "eyeSize": 50
+          }
+        }
+      ],
+      "customizable": true,
+      "order": 100
+    },
+    {
+      "id": "eyeSize",
+      "sectionId": "eyes",
+      "type": "slider",
+      "label": {
+        "zh": "眼睛大小",
+        "en": "Eye size"
+      },
+      "range": {
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "words": [
+        {
+          "zh": "非常小眼睛",
+          "en": "very small eyes"
+        },
+        {
+          "zh": "小眼睛",
+          "en": "small eyes"
+        },
+        {
+          "zh": "",
+          "en": ""
+        },
+        {
+          "zh": "大眼睛",
+          "en": "large eyes"
+        },
+        {
+          "zh": "非常大眼睛",
+          "en": "very large eyes"
+        }
+      ],
+      "order": 110
+    },
+    {
+      "id": "eyeSpacing",
+      "sectionId": "eyes",
+      "type": "slider",
+      "label": {
+        "zh": "眼距",
+        "en": "Eye spacing"
+      },
+      "range": {
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "words": [
+        {
+          "zh": "非常近眼距",
+          "en": "very close-set eyes"
+        },
+        {
+          "zh": "近眼距",
+          "en": "close-set eyes"
+        },
+        {
+          "zh": "",
+          "en": ""
+        },
+        {
+          "zh": "宽眼距",
+          "en": "wide-set eyes"
+        },
+        {
+          "zh": "非常宽眼距",
+          "en": "very wide-set eyes"
+        }
+      ],
+      "order": 120
+    },
+    {
+      "id": "eyeColor",
+      "sectionId": "eyes",
+      "type": "color",
+      "label": {
+        "zh": "瞳色",
+        "en": "Eye color"
+      },
+      "customizable": true,
+      "order": 130
+    },
+    {
+      "id": "browShape",
+      "sectionId": "brows",
+      "type": "single",
+      "label": {
+        "zh": "眉型",
+        "en": "Brow shape"
+      },
+      "options": [
+        {
+          "id": "straight",
+          "label": {
+            "zh": "平眉",
+            "en": "straight eyebrows"
+          },
+          "prompt": {
+            "zh": "平眉",
+            "en": "straight eyebrows"
+          },
+          "parameterValues": {
+            "browArc": 12
+          }
+        },
+        {
+          "id": "arch",
+          "label": {
+            "zh": "弯眉",
+            "en": "arched eyebrows"
+          },
+          "prompt": {
+            "zh": "弯眉",
+            "en": "arched eyebrows"
+          },
+          "parameterValues": {
+            "browArc": 86
+          }
+        },
+        {
+          "id": "sword",
+          "label": {
+            "zh": "剑眉",
+            "en": "angular eyebrows"
+          },
+          "prompt": {
+            "zh": "剑眉",
+            "en": "angular eyebrows"
+          },
+          "parameterValues": {
+            "browArc": 65
+          }
+        },
+        {
+          "id": "soft",
+          "label": {
+            "zh": "柳叶眉",
+            "en": "soft curved eyebrows"
+          },
+          "prompt": {
+            "zh": "柳叶眉",
+            "en": "soft curved eyebrows"
+          },
+          "parameterValues": {
+            "browArc": 45
+          }
+        }
+      ],
+      "customizable": true,
+      "order": 140
+    },
+    {
+      "id": "browThick",
+      "sectionId": "brows",
+      "type": "slider",
+      "label": {
+        "zh": "眉毛粗细",
+        "en": "Brow thickness"
+      },
+      "range": {
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "words": [
+        {
+          "zh": "非常细眉",
+          "en": "very thin eyebrows"
+        },
+        {
+          "zh": "细眉",
+          "en": "thin eyebrows"
+        },
+        {
+          "zh": "",
+          "en": ""
+        },
+        {
+          "zh": "浓眉",
+          "en": "thick eyebrows"
+        },
+        {
+          "zh": "非常浓眉",
+          "en": "very thick eyebrows"
+        }
+      ],
+      "order": 150
+    },
+    {
+      "id": "browArc",
+      "sectionId": "brows",
+      "type": "slider",
+      "label": {
+        "zh": "眉弓",
+        "en": "Brow arch"
+      },
+      "range": {
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "words": [
+        {
+          "zh": "非常平直眉弓",
+          "en": "very flat brow arch"
+        },
+        {
+          "zh": "平直眉弓",
+          "en": "flat brow arch"
+        },
+        {
+          "zh": "",
+          "en": ""
+        },
+        {
+          "zh": "高眉弓",
+          "en": "high brow arch"
+        },
+        {
+          "zh": "非常高眉弓",
+          "en": "very high brow arch"
+        }
+      ],
+      "order": 160
+    },
+    {
+      "id": "browColor",
+      "sectionId": "brows",
+      "type": "color",
+      "label": {
+        "zh": "眉色",
+        "en": "Brow color"
+      },
+      "customizable": true,
+      "order": 170
+    },
+    {
+      "id": "noseShape",
+      "sectionId": "nose",
+      "type": "single",
+      "label": {
+        "zh": "鼻型",
+        "en": "Nose shape"
+      },
+      "options": [
+        {
+          "id": "straight",
+          "label": {
+            "zh": "直鼻",
+            "en": "straight nose"
+          },
+          "prompt": {
+            "zh": "直鼻",
+            "en": "straight nose"
+          },
+          "parameterValues": {
+            "noseWidth": 50,
+            "noseBridge": 50
+          }
+        },
+        {
+          "id": "button",
+          "label": {
+            "zh": "小巧鼻",
+            "en": "button nose"
+          },
+          "prompt": {
+            "zh": "小巧鼻",
+            "en": "button nose"
+          },
+          "parameterValues": {
+            "noseWidth": 25,
+            "noseBridge": 28
+          }
+        },
+        {
+          "id": "aquiline",
+          "label": {
+            "zh": "鹰钩鼻",
+            "en": "aquiline nose"
+          },
+          "prompt": {
+            "zh": "鹰钩鼻",
+            "en": "aquiline nose"
+          },
+          "parameterValues": {
+            "noseWidth": 50,
+            "noseBridge": 85
+          }
+        },
+        {
+          "id": "upturned",
+          "label": {
+            "zh": "翘鼻",
+            "en": "upturned nose"
+          },
+          "prompt": {
+            "zh": "翘鼻",
+            "en": "upturned nose"
+          },
+          "parameterValues": {
+            "noseWidth": 35,
+            "noseBridge": 50
+          }
+        },
+        {
+          "id": "wide",
+          "label": {
+            "zh": "宽鼻",
+            "en": "broad nose"
+          },
+          "prompt": {
+            "zh": "宽鼻",
+            "en": "broad nose"
+          },
+          "parameterValues": {
+            "noseWidth": 85,
+            "noseBridge": 50
+          }
+        }
+      ],
+      "customizable": true,
+      "order": 180
+    },
+    {
+      "id": "noseWidth",
+      "sectionId": "nose",
+      "type": "slider",
+      "label": {
+        "zh": "鼻翼宽度",
+        "en": "Nose width"
+      },
+      "range": {
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "words": [
+        {
+          "zh": "非常窄鼻翼",
+          "en": "very narrow nostrils"
+        },
+        {
+          "zh": "窄鼻翼",
+          "en": "narrow nostrils"
+        },
+        {
+          "zh": "",
+          "en": ""
+        },
+        {
+          "zh": "宽鼻翼",
+          "en": "wide nostrils"
+        },
+        {
+          "zh": "非常宽鼻翼",
+          "en": "very wide nostrils"
+        }
+      ],
+      "order": 190
+    },
+    {
+      "id": "noseLength",
+      "sectionId": "nose",
+      "type": "slider",
+      "label": {
+        "zh": "鼻子长度",
+        "en": "Nose length"
+      },
+      "range": {
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "words": [
+        {
+          "zh": "非常短鼻",
+          "en": "very short nose"
+        },
+        {
+          "zh": "短鼻",
+          "en": "short nose"
+        },
+        {
+          "zh": "",
+          "en": ""
+        },
+        {
+          "zh": "长鼻",
+          "en": "long nose"
+        },
+        {
+          "zh": "非常长鼻",
+          "en": "very long nose"
+        }
+      ],
+      "order": 200
+    },
+    {
+      "id": "noseBridge",
+      "sectionId": "nose",
+      "type": "slider",
+      "label": {
+        "zh": "鼻梁高度",
+        "en": "Nose bridge"
+      },
+      "range": {
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "words": [
+        {
+          "zh": "非常低鼻梁",
+          "en": "very low nose bridge"
+        },
+        {
+          "zh": "低鼻梁",
+          "en": "low nose bridge"
+        },
+        {
+          "zh": "",
+          "en": ""
+        },
+        {
+          "zh": "高鼻梁",
+          "en": "high nose bridge"
+        },
+        {
+          "zh": "非常高鼻梁",
+          "en": "very high nose bridge"
+        }
+      ],
+      "order": 210
+    },
+    {
+      "id": "noseTip",
+      "sectionId": "nose",
+      "type": "slider",
+      "label": {
+        "zh": "鼻尖角度",
+        "en": "Nose tip"
+      },
+      "range": {
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "words": [
+        {
+          "zh": "非常下垂鼻尖",
+          "en": "very downturned nose tip"
+        },
+        {
+          "zh": "下垂鼻尖",
+          "en": "downturned nose tip"
+        },
+        {
+          "zh": "",
+          "en": ""
+        },
+        {
+          "zh": "上翘鼻尖",
+          "en": "upturned nose tip"
+        },
+        {
+          "zh": "非常上翘鼻尖",
+          "en": "very upturned nose tip"
+        }
+      ],
+      "order": 220
+    },
+    {
+      "id": "mouthShape",
+      "sectionId": "mouth",
+      "type": "single",
+      "label": {
+        "zh": "嘴型",
+        "en": "Mouth shape"
+      },
+      "options": [
+        {
+          "id": "cupid",
+          "label": {
+            "zh": "丘比特弓",
+            "en": "cupid bow lips"
+          },
+          "prompt": {
+            "zh": "丘比特弓",
+            "en": "cupid bow lips"
+          },
+          "parameterValues": {
+            "lipThick": 50,
+            "mouthWidth": 50
+          }
+        },
+        {
+          "id": "thin",
+          "label": {
+            "zh": "薄唇",
+            "en": "thin lips"
+          },
+          "prompt": {
+            "zh": "薄唇",
+            "en": "thin lips"
+          },
+          "parameterValues": {
+            "lipThick": 20,
+            "mouthWidth": 50
+          }
+        },
+        {
+          "id": "full",
+          "label": {
+            "zh": "厚唇",
+            "en": "full lips"
+          },
+          "prompt": {
+            "zh": "厚唇",
+            "en": "full lips"
+          },
+          "parameterValues": {
+            "lipThick": 82,
+            "mouthWidth": 50
+          }
+        },
+        {
+          "id": "wide",
+          "label": {
+            "zh": "宽嘴",
+            "en": "wide mouth"
+          },
+          "prompt": {
+            "zh": "宽嘴",
+            "en": "wide mouth"
+          },
+          "parameterValues": {
+            "lipThick": 50,
+            "mouthWidth": 85
+          }
+        },
+        {
+          "id": "small",
+          "label": {
+            "zh": "小嘴",
+            "en": "small mouth"
+          },
+          "prompt": {
+            "zh": "小嘴",
+            "en": "small mouth"
+          },
+          "parameterValues": {
+            "lipThick": 50,
+            "mouthWidth": 25
+          }
+        }
+      ],
+      "customizable": true,
+      "order": 230
+    },
+    {
+      "id": "lipThick",
+      "sectionId": "mouth",
+      "type": "slider",
+      "label": {
+        "zh": "嘴唇厚度",
+        "en": "Lip thickness"
+      },
+      "range": {
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "words": [
+        {
+          "zh": "非常薄唇",
+          "en": "very thin lips"
+        },
+        {
+          "zh": "薄唇",
+          "en": "thin lips"
+        },
+        {
+          "zh": "",
+          "en": ""
+        },
+        {
+          "zh": "厚唇",
+          "en": "full lips"
+        },
+        {
+          "zh": "非常厚唇",
+          "en": "very full lips"
+        }
+      ],
+      "order": 240
+    },
+    {
+      "id": "mouthWidth",
+      "sectionId": "mouth",
+      "type": "slider",
+      "label": {
+        "zh": "嘴巴宽度",
+        "en": "Mouth width"
+      },
+      "range": {
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "words": [
+        {
+          "zh": "非常窄嘴",
+          "en": "very narrow mouth"
+        },
+        {
+          "zh": "窄嘴",
+          "en": "narrow mouth"
+        },
+        {
+          "zh": "",
+          "en": ""
+        },
+        {
+          "zh": "宽嘴",
+          "en": "wide mouth"
+        },
+        {
+          "zh": "非常宽嘴",
+          "en": "very wide mouth"
+        }
+      ],
+      "order": 250
+    },
+    {
+      "id": "mouthCorner",
+      "sectionId": "mouth",
+      "type": "slider",
+      "label": {
+        "zh": "嘴角",
+        "en": "Mouth corner"
+      },
+      "range": {
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "words": [
+        {
+          "zh": "非常嘴角下垂",
+          "en": "very downturned mouth corners"
+        },
+        {
+          "zh": "嘴角下垂",
+          "en": "downturned mouth corners"
+        },
+        {
+          "zh": "",
+          "en": ""
+        },
+        {
+          "zh": "嘴角上扬",
+          "en": "upturned mouth corners"
+        },
+        {
+          "zh": "非常嘴角上扬",
+          "en": "very upturned mouth corners"
+        }
+      ],
+      "order": 260
+    },
+    {
+      "id": "earShape",
+      "sectionId": "ears",
+      "type": "single",
+      "label": {
+        "zh": "耳型",
+        "en": "Ear shape"
+      },
+      "options": [
+        {
+          "id": "round",
+          "label": {
+            "zh": "圆耳",
+            "en": "rounded ears"
+          },
+          "prompt": {
+            "zh": "圆耳",
+            "en": "rounded ears"
+          }
+        },
+        {
+          "id": "pointed",
+          "label": {
+            "zh": "尖耳",
+            "en": "pointed ears"
+          },
+          "prompt": {
+            "zh": "尖耳",
+            "en": "pointed ears"
+          }
+        },
+        {
+          "id": "flat",
+          "label": {
+            "zh": "贴耳",
+            "en": "close-set ears"
+          },
+          "prompt": {
+            "zh": "贴耳",
+            "en": "close-set ears"
+          }
+        }
+      ],
+      "customizable": true,
+      "order": 270
+    },
+    {
+      "id": "earSize",
+      "sectionId": "ears",
+      "type": "slider",
+      "label": {
+        "zh": "耳朵大小",
+        "en": "Ear size"
+      },
+      "range": {
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "words": [
+        {
+          "zh": "非常小耳朵",
+          "en": "very small ears"
+        },
+        {
+          "zh": "小耳朵",
+          "en": "small ears"
+        },
+        {
+          "zh": "",
+          "en": ""
+        },
+        {
+          "zh": "大耳朵",
+          "en": "large ears"
+        },
+        {
+          "zh": "非常大耳朵",
+          "en": "very large ears"
+        }
+      ],
+      "order": 280
+    },
+    {
+      "id": "earAngle",
+      "sectionId": "ears",
+      "type": "slider",
+      "label": {
+        "zh": "耳朵角度",
+        "en": "Ear angle"
+      },
+      "range": {
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "words": [
+        {
+          "zh": "非常贴耳",
+          "en": "very close-set ears"
+        },
+        {
+          "zh": "贴耳",
+          "en": "close-set ears"
+        },
+        {
+          "zh": "",
+          "en": ""
+        },
+        {
+          "zh": "外展耳",
+          "en": "protruding ears"
+        },
+        {
+          "zh": "非常外展耳",
+          "en": "very protruding ears"
+        }
+      ],
+      "order": 290
+    },
+    {
+      "id": "hair",
+      "sectionId": "hair",
+      "type": "single",
+      "label": {
+        "zh": "发型",
+        "en": "Hair style"
+      },
+      "options": [
+        {
+          "id": "long",
+          "label": {
+            "zh": "长直发",
+            "en": "long straight hair"
+          },
+          "prompt": {
+            "zh": "长直发",
+            "en": "long straight hair"
+          }
+        },
+        {
+          "id": "short",
+          "label": {
+            "zh": "短发",
+            "en": "short hair"
+          },
+          "prompt": {
+            "zh": "短发",
+            "en": "short hair"
+          }
+        },
+        {
+          "id": "wave",
+          "label": {
+            "zh": "长卷发",
+            "en": "long wavy hair"
+          },
+          "prompt": {
+            "zh": "长卷发",
+            "en": "long wavy hair"
+          }
+        },
+        {
+          "id": "ponytail",
+          "label": {
+            "zh": "高马尾",
+            "en": "high ponytail"
+          },
+          "prompt": {
+            "zh": "高马尾",
+            "en": "high ponytail"
+          }
+        },
+        {
+          "id": "bun",
+          "label": {
+            "zh": "发髻",
+            "en": "hair bun"
+          },
+          "prompt": {
+            "zh": "发髻",
+            "en": "hair bun"
+          }
+        },
+        {
+          "id": "braid",
+          "label": {
+            "zh": "辫发",
+            "en": "braided hair"
+          },
+          "prompt": {
+            "zh": "辫发",
+            "en": "braided hair"
+          }
+        },
+        {
+          "id": "bald",
+          "label": {
+            "zh": "光头",
+            "en": "bald head"
+          },
+          "prompt": {
+            "zh": "光头",
+            "en": "bald head"
+          }
+        }
+      ],
+      "customizable": true,
+      "order": 300
+    },
+    {
+      "id": "hairColor",
+      "sectionId": "hair",
+      "type": "color",
+      "label": {
+        "zh": "发色",
+        "en": "Hair color"
+      },
+      "customizable": true,
+      "visibleWhen": {
+        "not": {
+          "field": "hair",
+          "equals": "bald"
+        }
+      },
+      "order": 310
+    },
+    {
+      "id": "hairTexture",
+      "sectionId": "hair",
+      "type": "single",
+      "label": {
+        "zh": "发质",
+        "en": "Hair texture"
+      },
+      "options": [
+        {
+          "id": "straight",
+          "label": {
+            "zh": "顺直",
+            "en": "silky straight hair"
+          },
+          "prompt": {
+            "zh": "顺直",
+            "en": "silky straight hair"
+          }
+        },
+        {
+          "id": "curly",
+          "label": {
+            "zh": "卷曲",
+            "en": "curly hair"
+          },
+          "prompt": {
+            "zh": "卷曲",
+            "en": "curly hair"
+          }
+        },
+        {
+          "id": "coarse",
+          "label": {
+            "zh": "粗硬",
+            "en": "coarse hair"
+          },
+          "prompt": {
+            "zh": "粗硬",
+            "en": "coarse hair"
+          }
+        }
+      ],
+      "customizable": true,
+      "visibleWhen": {
+        "not": {
+          "field": "hair",
+          "equals": "bald"
+        }
+      },
+      "order": 320
+    },
+    {
+      "id": "beard",
+      "sectionId": "hair",
+      "type": "single",
+      "label": {
+        "zh": "胡须",
+        "en": "Facial hair"
+      },
+      "options": [
+        {
+          "id": "none",
+          "label": {
+            "zh": "无胡须",
+            "en": "clean-shaven"
+          },
+          "prompt": {
+            "zh": "无胡须",
+            "en": "clean-shaven"
+          }
+        },
+        {
+          "id": "stubble",
+          "label": {
+            "zh": "胡茬",
+            "en": "stubble"
+          },
+          "prompt": {
+            "zh": "胡茬",
+            "en": "stubble"
+          }
+        },
+        {
+          "id": "full",
+          "label": {
+            "zh": "络腮胡",
+            "en": "full beard"
+          },
+          "prompt": {
+            "zh": "络腮胡",
+            "en": "full beard"
+          }
+        }
+      ],
+      "customizable": true,
+      "visibleWhen": {
+        "field": "age",
+        "in": [
+          "adult",
+          "middle",
+          "senior"
+        ]
+      },
+      "order": 330
+    },
+    {
+      "id": "skinColor",
+      "sectionId": "skin",
+      "type": "color",
+      "label": {
+        "zh": "肤色",
+        "en": "Skin color"
+      },
+      "customizable": true,
+      "order": 340
+    },
+    {
+      "id": "skinTexture",
+      "sectionId": "skin",
+      "type": "single",
+      "label": {
+        "zh": "皮肤质感",
+        "en": "Skin texture"
+      },
+      "options": [
+        {
+          "id": "smooth",
+          "label": {
+            "zh": "光滑皮肤",
+            "en": "smooth skin"
+          },
+          "prompt": {
+            "zh": "光滑皮肤",
+            "en": "smooth skin"
+          }
+        },
+        {
+          "id": "rough",
+          "label": {
+            "zh": "粗糙皮肤",
+            "en": "rough skin"
+          },
+          "prompt": {
+            "zh": "粗糙皮肤",
+            "en": "rough skin"
+          }
+        },
+        {
+          "id": "natural",
+          "label": {
+            "zh": "自然肌理",
+            "en": "natural skin texture"
+          },
+          "prompt": {
+            "zh": "自然肌理",
+            "en": "natural skin texture"
+          }
+        }
+      ],
+      "customizable": true,
+      "order": 350
+    },
+    {
+      "id": "skinFeatures",
+      "sectionId": "skin",
+      "type": "multi",
+      "label": {
+        "zh": "外貌特征",
+        "en": "Features"
+      },
+      "options": [
+        {
+          "id": "freckles",
+          "label": {
+            "zh": "雀斑",
+            "en": "freckles"
+          },
+          "prompt": {
+            "zh": "雀斑",
+            "en": "freckles"
+          }
+        },
+        {
+          "id": "scar",
+          "label": {
+            "zh": "疤痕",
+            "en": "scar"
+          },
+          "prompt": {
+            "zh": "疤痕",
+            "en": "scar"
+          }
+        },
+        {
+          "id": "mole",
+          "label": {
+            "zh": "痣",
+            "en": "beauty mark"
+          },
+          "prompt": {
+            "zh": "痣",
+            "en": "beauty mark"
+          }
+        },
+        {
+          "id": "tattoo",
+          "label": {
+            "zh": "纹身",
+            "en": "tattoo"
+          },
+          "prompt": {
+            "zh": "纹身",
+            "en": "tattoo"
+          }
+        }
+      ],
+      "customizable": true,
+      "order": 360
+    },
+    {
+      "id": "heightScale",
+      "sectionId": "body",
+      "type": "slider",
+      "label": {
+        "zh": "身高比例",
+        "en": "Height proportion"
+      },
+      "range": {
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "words": [
+        {
+          "zh": "非常较矮",
+          "en": "very short stature"
+        },
+        {
+          "zh": "较矮",
+          "en": "short stature"
+        },
+        {
+          "zh": "",
+          "en": ""
+        },
+        {
+          "zh": "高挑",
+          "en": "tall stature"
+        },
+        {
+          "zh": "非常高挑",
+          "en": "very tall stature"
+        }
+      ],
+      "order": 370
+    },
+    {
+      "id": "headRatio",
+      "sectionId": "body",
+      "type": "slider",
+      "label": {
+        "zh": "头身比",
+        "en": "Head proportion"
+      },
+      "range": {
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "words": [
+        {
+          "zh": "非常小头身比",
+          "en": "very small head proportion"
+        },
+        {
+          "zh": "小头身比",
+          "en": "small head proportion"
+        },
+        {
+          "zh": "",
+          "en": ""
+        },
+        {
+          "zh": "大头身比",
+          "en": "large head proportion"
+        },
+        {
+          "zh": "非常大头身比",
+          "en": "very large head proportion"
+        }
+      ],
+      "order": 380
+    },
+    {
+      "id": "shoulder",
+      "sectionId": "body",
+      "type": "slider",
+      "label": {
+        "zh": "肩宽",
+        "en": "Shoulders"
+      },
+      "range": {
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "words": [
+        {
+          "zh": "非常窄肩",
+          "en": "very narrow shoulders"
+        },
+        {
+          "zh": "窄肩",
+          "en": "narrow shoulders"
+        },
+        {
+          "zh": "",
+          "en": ""
+        },
+        {
+          "zh": "宽肩",
+          "en": "broad shoulders"
+        },
+        {
+          "zh": "非常宽肩",
+          "en": "very broad shoulders"
+        }
+      ],
+      "order": 390
+    },
+    {
+      "id": "torso",
+      "sectionId": "body",
+      "type": "slider",
+      "label": {
+        "zh": "躯干长度",
+        "en": "Torso length"
+      },
+      "range": {
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "words": [
+        {
+          "zh": "非常短躯干",
+          "en": "very short torso"
+        },
+        {
+          "zh": "短躯干",
+          "en": "short torso"
+        },
+        {
+          "zh": "",
+          "en": ""
+        },
+        {
+          "zh": "长躯干",
+          "en": "long torso"
+        },
+        {
+          "zh": "非常长躯干",
+          "en": "very long torso"
+        }
+      ],
+      "order": 400
+    },
+    {
+      "id": "chestWidth",
+      "sectionId": "body",
+      "type": "slider",
+      "label": {
+        "zh": "胸廓宽度",
+        "en": "Ribcage width"
+      },
+      "range": {
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "words": [
+        {
+          "zh": "非常窄胸廓",
+          "en": "very narrow ribcage"
+        },
+        {
+          "zh": "窄胸廓",
+          "en": "narrow ribcage"
+        },
+        {
+          "zh": "",
+          "en": ""
+        },
+        {
+          "zh": "宽胸廓",
+          "en": "broad ribcage"
+        },
+        {
+          "zh": "非常宽胸廓",
+          "en": "very broad ribcage"
+        }
+      ],
+      "order": 410
+    },
+    {
+      "id": "chestSize",
+      "sectionId": "body",
+      "type": "slider",
+      "label": {
+        "zh": "成年胸部大小",
+        "en": "Adult chest size"
+      },
+      "range": {
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "words": [
+        {
+          "zh": "非常较小胸部",
+          "en": "very small bust"
+        },
+        {
+          "zh": "较小胸部",
+          "en": "small bust"
+        },
+        {
+          "zh": "",
+          "en": ""
+        },
+        {
+          "zh": "较大胸部",
+          "en": "large bust"
+        },
+        {
+          "zh": "非常较大胸部",
+          "en": "very large bust"
+        }
+      ],
+      "adultOnly": true,
+      "order": 420
+    },
+    {
+      "id": "chestShape",
+      "sectionId": "body",
+      "type": "single",
+      "label": {
+        "zh": "成年胸部形态",
+        "en": "Adult chest shape"
+      },
+      "options": [
+        {
+          "id": "natural",
+          "label": {
+            "zh": "自然轮廓",
+            "en": "natural bust contour"
+          },
+          "prompt": {
+            "zh": "自然轮廓",
+            "en": "natural bust contour"
+          }
+        },
+        {
+          "id": "round",
+          "label": {
+            "zh": "圆润轮廓",
+            "en": "rounded bust contour"
+          },
+          "prompt": {
+            "zh": "圆润轮廓",
+            "en": "rounded bust contour"
+          }
+        },
+        {
+          "id": "sloped",
+          "label": {
+            "zh": "柔和轮廓",
+            "en": "soft sloping bust contour"
+          },
+          "prompt": {
+            "zh": "柔和轮廓",
+            "en": "soft sloping bust contour"
+          }
+        }
+      ],
+      "customizable": true,
+      "adultOnly": true,
+      "order": 430
+    },
+    {
+      "id": "waist",
+      "sectionId": "body",
+      "type": "slider",
+      "label": {
+        "zh": "腰宽",
+        "en": "Waist"
+      },
+      "range": {
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "words": [
+        {
+          "zh": "非常窄腰",
+          "en": "very narrow waist"
+        },
+        {
+          "zh": "窄腰",
+          "en": "narrow waist"
+        },
+        {
+          "zh": "",
+          "en": ""
+        },
+        {
+          "zh": "宽腰",
+          "en": "wide waist"
+        },
+        {
+          "zh": "非常宽腰",
+          "en": "very wide waist"
+        }
+      ],
+      "order": 440
+    },
+    {
+      "id": "hip",
+      "sectionId": "body",
+      "type": "slider",
+      "label": {
+        "zh": "臀宽",
+        "en": "Hip width"
+      },
+      "range": {
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "words": [
+        {
+          "zh": "非常窄髋",
+          "en": "very narrow hips"
+        },
+        {
+          "zh": "窄髋",
+          "en": "narrow hips"
+        },
+        {
+          "zh": "",
+          "en": ""
+        },
+        {
+          "zh": "宽髋",
+          "en": "wide hips"
+        },
+        {
+          "zh": "非常宽髋",
+          "en": "very wide hips"
+        }
+      ],
+      "order": 450
+    },
+    {
+      "id": "armLength",
+      "sectionId": "body",
+      "type": "slider",
+      "label": {
+        "zh": "手臂比例",
+        "en": "Arm length"
+      },
+      "range": {
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "words": [
+        {
+          "zh": "非常短手臂",
+          "en": "very short arms"
+        },
+        {
+          "zh": "短手臂",
+          "en": "short arms"
+        },
+        {
+          "zh": "",
+          "en": ""
+        },
+        {
+          "zh": "长手臂",
+          "en": "long arms"
+        },
+        {
+          "zh": "非常长手臂",
+          "en": "very long arms"
+        }
+      ],
+      "order": 460
+    },
+    {
+      "id": "legLength",
+      "sectionId": "body",
+      "type": "slider",
+      "label": {
+        "zh": "腿部比例",
+        "en": "Leg length"
+      },
+      "range": {
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "words": [
+        {
+          "zh": "非常短腿",
+          "en": "very short legs"
+        },
+        {
+          "zh": "短腿",
+          "en": "short legs"
+        },
+        {
+          "zh": "",
+          "en": ""
+        },
+        {
+          "zh": "长腿",
+          "en": "long legs"
+        },
+        {
+          "zh": "非常长腿",
+          "en": "very long legs"
+        }
+      ],
+      "order": 470
+    },
+    {
+      "id": "outfit",
+      "sectionId": "outfit",
+      "type": "single",
+      "label": {
+        "zh": "服装",
+        "en": "Outfit"
+      },
+      "options": [
+        {
+          "id": "robe",
+          "label": {
+            "zh": "长袍",
+            "en": "long robe"
+          },
+          "prompt": {
+            "zh": "长袍",
+            "en": "long robe"
+          }
+        },
+        {
+          "id": "armor",
+          "label": {
+            "zh": "铠甲",
+            "en": "armor"
+          },
+          "prompt": {
+            "zh": "铠甲",
+            "en": "armor"
+          }
+        },
+        {
+          "id": "casual",
+          "label": {
+            "zh": "休闲服",
+            "en": "casual clothing"
+          },
+          "prompt": {
+            "zh": "休闲服",
+            "en": "casual clothing"
+          }
+        },
+        {
+          "id": "suit",
+          "label": {
+            "zh": "西装",
+            "en": "tailored suit"
+          },
+          "prompt": {
+            "zh": "西装",
+            "en": "tailored suit"
+          }
+        },
+        {
+          "id": "sport",
+          "label": {
+            "zh": "运动服",
+            "en": "sportswear"
+          },
+          "prompt": {
+            "zh": "运动服",
+            "en": "sportswear"
+          }
+        },
+        {
+          "id": "cyber",
+          "label": {
+            "zh": "未来服饰",
+            "en": "futuristic outfit"
+          },
+          "prompt": {
+            "zh": "未来服饰",
+            "en": "futuristic outfit"
+          }
+        }
+      ],
+      "customizable": true,
+      "order": 480
+    },
+    {
+      "id": "fabric",
+      "sectionId": "outfit",
+      "type": "single",
+      "label": {
+        "zh": "材质",
+        "en": "Fabric"
+      },
+      "options": [
+        {
+          "id": "silk",
+          "label": {
+            "zh": "丝绸",
+            "en": "silk"
+          },
+          "prompt": {
+            "zh": "丝绸",
+            "en": "silk"
+          }
+        },
+        {
+          "id": "linen",
+          "label": {
+            "zh": "亚麻",
+            "en": "linen"
+          },
+          "prompt": {
+            "zh": "亚麻",
+            "en": "linen"
+          }
+        },
+        {
+          "id": "leather",
+          "label": {
+            "zh": "皮革",
+            "en": "leather"
+          },
+          "prompt": {
+            "zh": "皮革",
+            "en": "leather"
+          }
+        },
+        {
+          "id": "metal",
+          "label": {
+            "zh": "金属",
+            "en": "metal"
+          },
+          "prompt": {
+            "zh": "金属",
+            "en": "metal"
+          }
+        },
+        {
+          "id": "cotton",
+          "label": {
+            "zh": "棉布",
+            "en": "cotton"
+          },
+          "prompt": {
+            "zh": "棉布",
+            "en": "cotton"
+          }
+        }
+      ],
+      "customizable": true,
+      "order": 490
+    },
+    {
+      "id": "outfitColor",
+      "sectionId": "outfit",
+      "type": "color",
+      "label": {
+        "zh": "服饰颜色",
+        "en": "Outfit color"
+      },
+      "customizable": true,
+      "order": 500
+    },
+    {
+      "id": "layers",
+      "sectionId": "outfit",
+      "type": "single",
+      "label": {
+        "zh": "层次",
+        "en": "Layers"
+      },
+      "options": [
+        {
+          "id": "simple",
+          "label": {
+            "zh": "简洁单层",
+            "en": "simple single layer"
+          },
+          "prompt": {
+            "zh": "简洁单层",
+            "en": "simple single layer"
+          }
+        },
+        {
+          "id": "layered",
+          "label": {
+            "zh": "多层叠穿",
+            "en": "layered clothing"
+          },
+          "prompt": {
+            "zh": "多层叠穿",
+            "en": "layered clothing"
+          }
+        }
+      ],
+      "customizable": true,
+      "order": 510
+    },
+    {
+      "id": "weapon",
+      "sectionId": "outfit",
+      "type": "single",
+      "label": {
+        "zh": "装备",
+        "en": "Equipment"
+      },
+      "options": [
+        {
+          "id": "none",
+          "label": {
+            "zh": "无装备",
+            "en": "no equipment"
+          },
+          "prompt": {
+            "zh": "无装备",
+            "en": "no equipment"
+          }
+        },
+        {
+          "id": "sword",
+          "label": {
+            "zh": "长剑",
+            "en": "long sword"
+          },
+          "prompt": {
+            "zh": "长剑",
+            "en": "long sword"
+          }
+        },
+        {
+          "id": "staff",
+          "label": {
+            "zh": "法杖",
+            "en": "staff"
+          },
+          "prompt": {
+            "zh": "法杖",
+            "en": "staff"
+          }
+        },
+        {
+          "id": "bow",
+          "label": {
+            "zh": "弓",
+            "en": "bow"
+          },
+          "prompt": {
+            "zh": "弓",
+            "en": "bow"
+          }
+        },
+        {
+          "id": "shield",
+          "label": {
+            "zh": "盾牌",
+            "en": "shield"
+          },
+          "prompt": {
+            "zh": "盾牌",
+            "en": "shield"
+          }
+        }
+      ],
+      "customizable": true,
+      "order": 520
+    },
+    {
+      "id": "wear",
+      "sectionId": "outfit",
+      "type": "single",
+      "label": {
+        "zh": "佩戴位置",
+        "en": "Equipment placement"
+      },
+      "options": [
+        {
+          "id": "back",
+          "label": {
+            "zh": "背部",
+            "en": "carried on back"
+          },
+          "prompt": {
+            "zh": "背部",
+            "en": "carried on back"
+          }
+        },
+        {
+          "id": "hip",
+          "label": {
+            "zh": "腰侧",
+            "en": "at hip"
+          },
+          "prompt": {
+            "zh": "腰侧",
+            "en": "at hip"
+          }
+        },
+        {
+          "id": "hand",
+          "label": {
+            "zh": "手持",
+            "en": "held in hand"
+          },
+          "prompt": {
+            "zh": "手持",
+            "en": "held in hand"
+          }
+        }
+      ],
+      "customizable": true,
+      "visibleWhen": {
+        "and": [
+          {
+            "field": "weapon",
+            "exists": true
+          },
+          {
+            "not": {
+              "field": "weapon",
+              "equals": "none"
+            }
+          }
+        ]
+      },
+      "order": 530
+    },
+    {
+      "id": "accessories",
+      "sectionId": "outfit",
+      "type": "multi",
+      "label": {
+        "zh": "饰品",
+        "en": "Accessories"
+      },
+      "options": [
+        {
+          "id": "glasses",
+          "label": {
+            "zh": "眼镜",
+            "en": "glasses"
+          },
+          "prompt": {
+            "zh": "眼镜",
+            "en": "glasses"
+          }
+        },
+        {
+          "id": "hat",
+          "label": {
+            "zh": "帽子",
+            "en": "hat"
+          },
+          "prompt": {
+            "zh": "帽子",
+            "en": "hat"
+          }
+        },
+        {
+          "id": "scarf",
+          "label": {
+            "zh": "围巾",
+            "en": "scarf"
+          },
+          "prompt": {
+            "zh": "围巾",
+            "en": "scarf"
+          }
+        },
+        {
+          "id": "necklace",
+          "label": {
+            "zh": "项链",
+            "en": "necklace"
+          },
+          "prompt": {
+            "zh": "项链",
+            "en": "necklace"
+          }
+        },
+        {
+          "id": "earring",
+          "label": {
+            "zh": "耳饰",
+            "en": "earrings"
+          },
+          "prompt": {
+            "zh": "耳饰",
+            "en": "earrings"
+          }
+        }
+      ],
+      "customizable": true,
+      "order": 540
+    },
+    {
+      "id": "role",
+      "sectionId": "identity",
+      "type": "text",
+      "label": {
+        "zh": "身份或职业",
+        "en": "Role"
+      },
+      "customizable": true,
+      "order": 550
+    },
+    {
+      "id": "expression",
+      "sectionId": "pose",
+      "type": "single",
+      "label": {
+        "zh": "表情",
+        "en": "Expression"
+      },
+      "options": [
+        {
+          "id": "neutral",
+          "label": {
+            "zh": "平静",
+            "en": "neutral expression"
+          },
+          "prompt": {
+            "zh": "平静",
+            "en": "neutral expression"
+          }
+        },
+        {
+          "id": "smile",
+          "label": {
+            "zh": "微笑",
+            "en": "gentle smile"
+          },
+          "prompt": {
+            "zh": "微笑",
+            "en": "gentle smile"
+          }
+        },
+        {
+          "id": "angry",
+          "label": {
+            "zh": "愤怒",
+            "en": "angry expression"
+          },
+          "prompt": {
+            "zh": "愤怒",
+            "en": "angry expression"
+          }
+        },
+        {
+          "id": "sad",
+          "label": {
+            "zh": "悲伤",
+            "en": "sad expression"
+          },
+          "prompt": {
+            "zh": "悲伤",
+            "en": "sad expression"
+          }
+        },
+        {
+          "id": "determined",
+          "label": {
+            "zh": "坚定",
+            "en": "determined expression"
+          },
+          "prompt": {
+            "zh": "坚定",
+            "en": "determined expression"
+          }
+        }
+      ],
+      "customizable": true,
+      "order": 560
+    },
+    {
+      "id": "temper",
+      "sectionId": "pose",
+      "type": "single",
+      "label": {
+        "zh": "气质",
+        "en": "Temperament"
+      },
+      "options": [
+        {
+          "id": "calm",
+          "label": {
+            "zh": "清冷",
+            "en": "aloof"
+          },
+          "prompt": {
+            "zh": "清冷",
+            "en": "aloof"
+          }
+        },
+        {
+          "id": "kind",
+          "label": {
+            "zh": "温和",
+            "en": "gentle"
+          },
+          "prompt": {
+            "zh": "温和",
+            "en": "gentle"
+          }
+        },
+        {
+          "id": "heroic",
+          "label": {
+            "zh": "英气",
+            "en": "heroic"
+          },
+          "prompt": {
+            "zh": "英气",
+            "en": "heroic"
+          }
+        },
+        {
+          "id": "mysterious",
+          "label": {
+            "zh": "神秘",
+            "en": "mysterious"
+          },
+          "prompt": {
+            "zh": "神秘",
+            "en": "mysterious"
+          }
+        }
+      ],
+      "customizable": true,
+      "order": 570
+    },
+    {
+      "id": "pose",
+      "sectionId": "pose",
+      "type": "single",
+      "label": {
+        "zh": "动作姿态",
+        "en": "Pose"
+      },
+      "options": [
+        {
+          "id": "stand",
+          "label": {
+            "zh": "站立",
+            "en": "standing pose"
+          },
+          "prompt": {
+            "zh": "站立",
+            "en": "standing pose"
+          }
+        },
+        {
+          "id": "sit",
+          "label": {
+            "zh": "坐姿",
+            "en": "seated pose"
+          },
+          "prompt": {
+            "zh": "坐姿",
+            "en": "seated pose"
+          }
+        },
+        {
+          "id": "combat",
+          "label": {
+            "zh": "战斗姿态",
+            "en": "combat stance"
+          },
+          "prompt": {
+            "zh": "战斗姿态",
+            "en": "combat stance"
+          }
+        },
+        {
+          "id": "run",
+          "label": {
+            "zh": "奔跑",
+            "en": "running pose"
+          },
+          "prompt": {
+            "zh": "奔跑",
+            "en": "running pose"
+          }
+        },
+        {
+          "id": "cast",
+          "label": {
+            "zh": "施法",
+            "en": "casting pose"
+          },
+          "prompt": {
+            "zh": "施法",
+            "en": "casting pose"
+          }
+        }
+      ],
+      "customizable": true,
+      "order": 580
+    }
+  ],
+  "presets": [
+    {
+      "id": "swordsman",
+      "label": {
+        "zh": "仙侠剑客",
+        "en": "Fantasy swordsman"
+      },
+      "values": {
+        "age": "adult",
+        "gender": "man",
+        "build": "athletic",
+        "faceShape": "long",
+        "hair": "long",
+        "outfit": "robe",
+        "weapon": "sword",
+        "wear": "back",
+        "style": "concept",
+        "theme": "xianxia",
+        "framing": "full"
+      }
+    },
+    {
+      "id": "portrait",
+      "label": {
+        "zh": "自然肖像",
+        "en": "Natural portrait"
+      },
+      "values": {
+        "age": "adult",
+        "faceShape": "oval",
+        "eyeShape": "almond",
+        "style": "real",
+        "lighting": "soft",
+        "framing": "close"
+      }
+    }
+  ]
+}
