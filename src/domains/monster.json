@@ -156,7 +156,9 @@
         }
       ],
       "customizable": true,
-      "order": 0
+      "order": 0,
+      "quick": true,
+      "presentation": "visual"
     },
     {
       "id": "structure",
@@ -254,7 +256,8 @@
           }
         }
       ],
-      "order": 10
+      "order": 10,
+      "quick": true
     },
     {
       "id": "scale",
@@ -291,7 +294,8 @@
           "en": "very giant creature"
         }
       ],
-      "order": 20
+      "order": 20,
+      "quick": true
     },
     {
       "id": "bulk",
@@ -493,7 +497,9 @@
           "equals": "amorphous"
         }
       },
-      "order": 60
+      "order": 60,
+      "quick": true,
+      "presentation": "visual"
     },
     {
       "id": "eyeCount",
@@ -934,7 +940,9 @@
           "equals": "amorphous"
         }
       },
-      "order": 150
+      "order": 150,
+      "quick": true,
+      "presentation": "visual"
     },
     {
       "id": "wingShape",
@@ -1008,7 +1016,9 @@
           "equals": "amorphous"
         }
       },
-      "order": 160
+      "order": 160,
+      "quick": true,
+      "presentation": "visual"
     },
     {
       "id": "tail",
@@ -1071,7 +1081,9 @@
           "equals": "amorphous"
         }
       },
-      "order": 170
+      "order": 170,
+      "quick": true,
+      "presentation": "visual"
     },
     {
       "id": "tentacles",
@@ -1240,7 +1252,9 @@
         }
       ],
       "customizable": true,
-      "order": 200
+      "order": 200,
+      "quick": true,
+      "presentation": "visual"
     },
     {
       "id": "marks",
@@ -1376,7 +1390,8 @@
         }
       ],
       "customizable": true,
-      "order": 220
+      "order": 220,
+      "quick": true
     },
     {
       "id": "corruption",
@@ -1538,7 +1553,8 @@
         }
       ],
       "customizable": true,
-      "order": 260
+      "order": 260,
+      "quick": true
     },
     {
       "id": "attack",

@@ -121,7 +121,9 @@
         }
       ],
       "customizable": true,
-      "order": 0
+      "order": 0,
+      "quick": true,
+      "presentation": "visual"
     },
     {
       "id": "theme",
@@ -200,7 +202,8 @@
         }
       ],
       "customizable": true,
-      "order": 10
+      "order": 10,
+      "quick": true
     },
     {
       "id": "primaryColor",
@@ -279,7 +282,9 @@
         }
       ],
       "customizable": true,
-      "order": 30
+      "order": 30,
+      "quick": true,
+      "presentation": "visual"
     },
     {
       "id": "lighting",
@@ -347,7 +352,8 @@
         }
       ],
       "customizable": true,
-      "order": 40
+      "order": 40,
+      "quick": true
     },
     {
       "id": "framing",
@@ -404,7 +410,9 @@
         }
       ],
       "customizable": true,
-      "order": 50
+      "order": 50,
+      "quick": true,
+      "presentation": "visual"
     },
     {
       "id": "view",
@@ -483,7 +491,9 @@
         }
       ],
       "customizable": true,
-      "order": 60
+      "order": 60,
+      "quick": true,
+      "presentation": "visual"
     },
     {
       "id": "background",
@@ -551,7 +561,9 @@
         }
       ],
       "customizable": true,
-      "order": 70
+      "order": 70,
+      "quick": true,
+      "presentation": "visual"
     },
     {
       "id": "purpose",
@@ -654,7 +666,9 @@
         }
       ],
       "customizable": true,
-      "order": 90
+      "order": 90,
+      "quick": true,
+      "presentation": "visual"
     },
     {
       "id": "extra",
@@ -665,7 +679,8 @@
         "en": "Extra requirements"
       },
       "customizable": true,
-      "order": 100
+      "order": 100,
+      "quick": true
     }
   ],
   "presets": []

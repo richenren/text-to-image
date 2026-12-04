@@ -30,6 +30,8 @@ export type Attribute = {
   adultOnly?: boolean;
   preview?: string;
   keywords?: string[];
+  quick?: boolean;
+  presentation?: "visual" | "text";
 };
 export type Section = { id: string; label: Pair };
 export type Domain = {
@@ -47,6 +49,7 @@ export type Draft = {
   manualPrompt: Partial<Record<Lang, string>>;
   negative: Pair;
   name: string;
+  resultImage?: string;
 };
 export type UserAttribute = Attribute & { domainId: string };
 export type UserSection = Section & { domainId: string };
@@ -66,6 +69,7 @@ export const emptyDraft = (): Draft => ({
   manualPrompt: {},
   negative: pair(),
   name: "",
+  resultImage: undefined,
 });
 export const clone = <T>(v: T): T => JSON.parse(JSON.stringify(v));
 

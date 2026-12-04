@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { faceGeometry, bodyGeometry } from "../renderers/geometry";
+import { creatureArt } from "../renderers/creatureArt";
+import { illustration } from "../renderers/optionIllustration";
 import { emptyDraft } from "../core/types";
 const props = defineProps<{
   field: string;
@@ -15,6 +17,7 @@ const faceFields = [
   "noseShape",
   "mouthShape",
   "earShape",
+  "hair",
 ];
 const svg = computed(() => {
   const d = emptyDraft();
@@ -36,6 +39,10 @@ const viewBox = computed(
         earShape: "65 100 170 70",
       }) as Record<string, string>
     )[props.field] || "0 0 300 300",
+);
+const illustrated = computed(
+  () =>
+    illustration(props.field, props.id) || creatureArt(props.field, props.id),
 );
 const animal = computed(
   () =>
@@ -65,9 +72,18 @@ const palette = computed(
       :alt="label"
       loading="lazy"
     />
+    <svg
+      v-else-if="illustrated"
+      viewBox="0 0 120 80"
+      aria-hidden="true"
+      v-html="illustrated"
+    />
     <svg v-else-if="svg" :viewBox="viewBox" aria-hidden="true" v-html="svg" />
     <svg
-      v-else
+      v-else-if="
+        animal ||
+        ['wingShape', 'surface', 'weapon', 'horn', 'tail'].includes(field)
+      "
       viewBox="0 0 120 80"
       aria-hidden="true"
       :style="{ color: palette }"
@@ -238,5 +254,6 @@ const palette = computed(
         </template>
       </g>
     </svg>
+    <span v-else class="muted">暂无参考图</span>
   </div>
 </template>

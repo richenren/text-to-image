@@ -10,6 +10,11 @@ const s = useWorkspace(),
   v = computed(() => s.draft.selections[a.value.id]),
   own = computed(() => s.draft.custom[a.value.id]),
   showCustom = ref(false);
+const visual = computed(
+  () =>
+    a.value.presentation === "visual" ||
+    a.value.options?.some((o) => !!o.preview),
+);
 const selected = (id: string) =>
   Array.isArray(v.value) ? v.value.includes(id) : v.value === id;
 function choose(id: string) {
@@ -103,7 +108,7 @@ function custom(lang: "zh" | "en", e: Event) {
     <div
       v-if="a.options?.length"
       class="option-grid"
-      :class="{ compact: a.options.length > 6 }"
+      :class="{ compact: a.options.length > 6, 'text-options': !visual }"
     >
       <button
         v-for="o in a.options"
@@ -115,6 +120,7 @@ function custom(lang: "zh" | "en", e: Event) {
         @click="choose(o.id)"
       >
         <OptionArt
+          v-if="visual"
           :field="a.id"
           :id="o.id"
           :label="o.label.zh"
@@ -165,6 +171,26 @@ function custom(lang: "zh" | "en", e: Event) {
       "
     />
     <div v-else-if="a.type === 'color'" class="color-line">
+      <button
+        v-for="c in a.id === 'skinColor'
+          ? ['#f5dfcd', '#e5b99d', '#cf9e7b', '#ac785a', '#855339', '#593b30']
+          : a.id.toLowerCase().includes('hair')
+            ? ['#1f2429', '#563a2b', '#986a44', '#d5ac68', '#aaaeb8', '#6e5584']
+            : [
+                '#162b36',
+                '#556d69',
+                '#c49e72',
+                '#e5d9c6',
+                '#7e506b',
+                '#344f9c',
+              ]"
+        :key="c"
+        :style="{ background: c }"
+        :aria-label="'选择颜色 ' + c"
+        :aria-pressed="v === c"
+        :class="{ swatch: true, chosen: v === c }"
+        @click="set(c)"
+      ></button>
       <input
         :aria-label="a.label.zh"
         type="color"

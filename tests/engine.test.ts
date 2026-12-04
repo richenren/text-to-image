@@ -8,6 +8,8 @@ import {
   validateDomain,
   warnings,
 } from "../src/core/engine";
+import { illustration } from "../src/renderers/optionIllustration";
+import { creatureArt } from "../src/renderers/creatureArt";
 import { emptyDraft, type Domain } from "../src/core/types";
 import {
   sanitizeLibrary,
@@ -213,4 +215,82 @@ describe("import and geometry safety", () => {
       faceGeometry({ ...emptyDraft(), selections: { faceWidth: 100 } }),
     ).not.toBe(faceGeometry(emptyDraft()));
   });
+});
+
+describe("V0.2 product workflow", () => {
+  it("formats natural and structured prompts without hidden or invented values", () => {
+    const d = {
+      ...emptyDraft(),
+      selections: {
+        gender: "woman",
+        age: "adult",
+        faceShape: "oval",
+        style: "real",
+        background: "forest",
+      },
+    };
+    const natural = compile(char, d, "zh", "natural").text;
+    expect(natural).toContain("设计一位成年女性");
+    expect(natural).toContain("鹅蛋脸");
+    expect(natural).not.toContain("身高");
+    const structured = JSON.parse(compile(char, d, "en", "structured").text);
+    expect(
+      structured.groups.flatMap((g: any) => g.attributes).map((a: any) => a.id),
+    ).toEqual(["gender", "age", "faceShape", "style", "background"]);
+    expect(compile(char, emptyDraft(), "zh", "structured").text).toBe("");
+  });
+  it("warns on conflicting framing without deleting user choices", () => {
+    const d = {
+      ...emptyDraft(),
+      selections: { framing: "close", purpose: "sprite" },
+    };
+    expect(warnings(char, d)).toHaveLength(1);
+    expect(d.selections.framing).toBe("close");
+  });
+  it("rejects unsafe result images while preserving V0.1 drafts", () => {
+    expect(normalizeDraft(emptyDraft(), char).resultImage).toBeUndefined();
+    expect(() =>
+      normalizeDraft(
+        { ...emptyDraft(), resultImage: "data:image/svg+xml;base64,AAAA" },
+        char,
+      ),
+    ).toThrow();
+    expect(
+      normalizeDraft(
+        { ...emptyDraft(), resultImage: "data:image/png;base64,AAAA" },
+        char,
+      ).resultImage,
+    ).toBe("data:image/png;base64,AAAA");
+  });
+  it("uses distinct hair layers and gender silhouettes", () => {
+    const d = {
+      ...emptyDraft(),
+      selections: { gender: "woman", hair: "long" },
+    };
+    expect(faceGeometry(d)).not.toBe(
+      faceGeometry({ ...d, selections: { ...d.selections, hair: "ponytail" } }),
+    );
+    expect(faceGeometry(d, true)).not.toBe(
+      faceGeometry(
+        { ...d, selections: { ...d.selections, hair: "bald" } },
+        true,
+      ),
+    );
+    expect(bodyGeometry(d)).not.toBe(
+      bodyGeometry({ ...d, selections: { ...d.selections, gender: "man" } }),
+    );
+  });
+});
+
+it("illustrates distinct backgrounds and ratios, with no generic fallback", () => {
+  expect(illustration("background", "forest")).not.toBe(
+    illustration("background", "city"),
+  );
+  expect(illustration("ratio", "wide")).not.toBe(
+    illustration("ratio", "square"),
+  );
+  expect(illustration("purpose", "sprite")).toBe("");
+  expect(creatureArt("species", "dragon")).not.toBe(
+    creatureArt("species", "beast"),
+  );
 });

@@ -28,3 +28,9 @@ Attribute: id（域内稳定唯一）、sectionId、type、label{zh,en}、order�
 - 自定义选项具有本地独立 ID，不修改内置内容；新增用户组通过同一引擎渲染和编译。导入覆盖/保留/重命名冲突由用户选择，默认安全保留。
 - JSON 采用 schemaVersion、domainId、domainVersion、selections、customAttributes、lockedIds、manualPrompt、negative、metadata；备份含图片 Blob 转受限 data URL（仅 PNG/JPEG/WebP，限尺寸和总大小，禁止 SVG 上传执行、外部 URL）。内置图卡可通过经审查的 SVG；用户文字按普通文本渲染。
 - 输出顺序：主体/原型→形体→五官及材料→附件服饰→动作气质→风格色光→构图及约束→补充；各领域可配置排序及自然语言连接规则，常规新增字段不修改 core。中英文未配置译文时标注，不自动翻译。
+
+## V0.2 可选展示元数据
+
+- `quick: true`：在快速创作界面中展示；其余内置属性仍可在专业模式或全域搜索中选择。切换模式只影响展示，不修改草稿编译。
+- `presentation: "visual"`：有本地原创参考图的枚举采用图片卡；其他枚举采用文字按钮。上传的本地图片仍自动采用图卡。
+- Draft 可选 `resultImage`：本地 PNG/JPEG/WebP data URL，单图上传上限 2 MB、4096×4096；导入校验格式并解码。旧版本字段缺失仍兼容，schemaVersion 保持 1。

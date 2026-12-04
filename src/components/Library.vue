@@ -6,6 +6,7 @@ import {
   newId,
   pair,
   clone,
+  type Attribute,
   type UserAttribute,
   type UserSection,
   type Kind,
@@ -61,6 +62,26 @@ function editAttr(a: UserAttribute) {
   edit.value.options ??= [];
   edit.value.range ??= { min: 0, max: 100, step: 1 };
   edit.value.words ??= [pair(), pair(), pair(), pair(), pair()];
+}
+function derive(a: Attribute) {
+  if (a.adultOnly) return;
+  const copy = clone(a);
+  editing.value = false;
+  edit.value = {
+    id: makeId(),
+    domainId: domain.value,
+    sectionId: a.sectionId,
+    type: a.type,
+    label: pair(a.label.zh + " · 副本", a.label.en + " copy"),
+    order: 20000,
+    options: copy.options?.map((o) => ({
+      ...o,
+      id: makeId(),
+      parameterValues: undefined,
+    })),
+    range: copy.range ?? { min: 0, max: 100, step: 1 },
+    words: copy.words ?? [pair(), pair(), pair(), pair(), pair()],
+  };
 }
 function kindChange() {
   if (
@@ -332,7 +353,7 @@ async function importing(e: Event) {
     <details class="form-panel">
       <summary>内置属性（只读）</summary>
       <div class="tag-list">
-        <span
+        <button
           v-for="a in domainOf(
             domain === 'common' ? 'character' : domain,
           ).attributes.filter(
@@ -340,8 +361,12 @@ async function importing(e: Event) {
               domain !== 'common' || ['visual', 'output'].includes(a.sectionId),
           )"
           :key="a.id"
-          >{{ a.label.zh }}</span
+          :disabled="!!a.adultOnly"
+          title="复制为可编辑的自定义属性"
+          @click="derive(a)"
         >
+          {{ a.label.zh }} · 派生
+        </button>
       </div>
     </details>
   </main>

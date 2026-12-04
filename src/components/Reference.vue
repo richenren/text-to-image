@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, ref, watch } from "vue";
 import { useWorkspace } from "../stores/workspace";
 import {
   faceGeometry,
@@ -8,13 +8,39 @@ import {
   pngBlob,
 } from "../renderers/geometry";
 import { download } from "../storage/db";
+const props = defineProps<{ section?: string }>();
 const store = useWorkspace(),
   view = ref("front"),
-  error = ref("");
+  error = ref(""),
+  zoom = ref(1),
+  controls = ref(true);
+watch(
+  () => props.section,
+  (section) => {
+    if (section === "body" || section === "outfit") view.value = "body";
+    else if (
+      [
+        "face",
+        "eyes",
+        "brows",
+        "nose",
+        "mouth",
+        "ears",
+        "hair",
+        "skin",
+      ].includes(section ?? "")
+    )
+      view.value = "front";
+  },
+);
+const box = computed(() => {
+  const size = 300 / zoom.value;
+  return `${(300 - size) / 2} ${(300 - size) / 2} ${size} ${size}`;
+});
 const svg = computed(() =>
   view.value === "body"
-    ? bodyGeometry(store.draft)
-    : faceGeometry(store.draft, view.value === "side"),
+    ? bodyGeometry(store.draft, controls.value)
+    : faceGeometry(store.draft, view.value === "side", controls.value),
 );
 let drag: {
   id: string;
@@ -46,7 +72,13 @@ function onDown(e: PointerEvent) {
           ?.parameterValues?.[id] ??
         50,
     ),
-    scale: 300 / svg.getBoundingClientRect().width,
+    scale:
+      300 /
+      zoom.value /
+      Math.min(
+        svg.getBoundingClientRect().width,
+        svg.getBoundingClientRect().height,
+      ),
   };
   e.preventDefault();
 }
@@ -103,7 +135,7 @@ async function exportPng() {
     </div>
     <div class="reference-stage">
       <svg
-        viewBox="0 0 300 300"
+        :viewBox="box"
         role="img"
         aria-label="人物二维形态参考图"
         @pointerdown="onDown"
@@ -126,6 +158,29 @@ async function exportPng() {
         @click="view = id"
       >
         {{ label }}
+      </button>
+    </div>
+    <div class="preview-controls">
+      <button
+        class="small"
+        :disabled="zoom <= 0.8"
+        @click="zoom = Math.max(0.8, zoom - 0.2)"
+      >
+        −</button
+      ><button class="small" @click="zoom = 1">
+        {{ Math.round(zoom * 100) }}%</button
+      ><button
+        class="small"
+        :disabled="zoom >= 1.6"
+        @click="zoom = Math.min(1.6, zoom + 0.2)"
+      >
+        ＋</button
+      ><button
+        class="small"
+        :aria-pressed="controls"
+        @click="controls = !controls"
+      >
+        {{ controls ? "隐藏控制点" : "显示控制点" }}
       </button>
     </div>
     <p class="hint">

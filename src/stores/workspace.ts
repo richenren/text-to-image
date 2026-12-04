@@ -99,7 +99,34 @@ export const useWorkspace = defineStore("workspace", () => {
     Object.assign(d.selections, clone(values));
     drafts.value[domainId.value] = d;
   }
-  function random(section?: string) {
+  function applyLocal(values: Record<string, Value>, section: string) {
+    change((d) => {
+      for (const a of domain.value.attributes) {
+        if (
+          a.sectionId !== section ||
+          !(a.id in values) ||
+          d.lockedIds.includes(a.id)
+        )
+          continue;
+        const v = values[a.id];
+        d.selections[a.id] = clone(v);
+        delete d.custom[a.id];
+        const params = a.options?.find((o) => o.id === v)?.parameterValues;
+        for (const [id, n] of Object.entries(params ?? {})) {
+          if (
+            domain.value.attributes.some(
+              (x) => x.id === id && x.sectionId === section,
+            ) &&
+            !d.lockedIds.includes(id)
+          ) {
+            d.selections[id] = n;
+            delete d.custom[id];
+          }
+        }
+      }
+    });
+  }
+  function random(section?: string | string[]) {
     record();
     drafts.value[domainId.value] = randomize(
       domain.value,
@@ -190,6 +217,7 @@ export const useWorkspace = defineStore("workspace", () => {
     undo,
     redo,
     apply,
+    applyLocal,
     random,
     save,
     load,

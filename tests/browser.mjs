@@ -74,10 +74,34 @@ try {
   await p.goto(base);
   await p.getByText("已保存在本地", { exact: true }).waitFor();
   assert.equal(await prompt().inputValue(), "");
+  assert.equal(
+    await p
+      .getByRole("button", { name: "快速创作", exact: true })
+      .getAttribute("class"),
+    "selected",
+  );
+  assert.equal(
+    await p
+      .locator(".section-nav.active")
+      .innerText()
+      .then((t) => t.includes("主体与体型")),
+    true,
+  );
+  assert.equal(await attr("build").count(), 1);
+  assert.equal(await p.locator(".section-nav").count(), 6);
+  await p.getByRole("button", { name: "专业创作", exact: true }).click();
   await choose("age", "成年人");
   await group("脸部轮廓").click();
   await choose("faceShape", "圆脸");
   assert.match(await prompt().inputValue(), /圆脸/);
+  await p.getByRole("button", { name: "结构化", exact: true }).click();
+  assert.equal(JSON.parse(await prompt().inputValue()).domain, "character");
+  await p.getByRole("button", { name: "自然语言", exact: true }).click();
+  assert.match(await prompt().inputValue(), /设计一位人物/);
+  await p.getByRole("button", { name: "快速创作", exact: true }).click();
+  assert.equal(await attr("faceWidth").count(), 0);
+  assert.match(await prompt().inputValue(), /圆脸/);
+  await p.getByRole("button", { name: "专业创作", exact: true }).click();
   const svgBefore = await p.locator(".reference-stage>svg").innerHTML();
   const slider = attr("faceWidth").getByRole("slider");
   await slider.focus();
@@ -113,8 +137,20 @@ try {
   const png = await pngPromise;
   const pngBuffer = await readFile(await png.path());
   assert.equal(pngBuffer.subarray(1, 4).toString(), "PNG");
+  await p.getByRole("button", { name: "隐藏控制点" }).click();
+  assert.equal(await p.locator("[data-handle]").count(), 0);
+  await p.getByRole("button", { name: "显示控制点" }).click();
   await group("全身形态").click();
   assert.equal(await attr("chestSize").count(), 1);
+  await p.locator(".result-panel summary").click();
+  await p
+    .locator(".result-panel input[type=file]")
+    .setInputFiles({
+      name: "result.png",
+      mimeType: "image/png",
+      buffer: pngBuffer,
+    });
+  await p.locator(".result-image").waitFor();
   await p.getByRole("button", { name: "保存方案" }).click();
   await p.locator(".save-form input").fill("浏览器测试人物");
   await p
@@ -168,13 +204,11 @@ try {
     .getByText("英文提示片段", { exact: true })
     .locator("input")
     .fill("custom marker");
-  await opt
-    .locator("input[type=file]")
-    .setInputFiles({
-      name: "marker.png",
-      mimeType: "image/png",
-      buffer: pngBuffer,
-    });
+  await opt.locator("input[type=file]").setInputFiles({
+    name: "marker.png",
+    mimeType: "image/png",
+    buffer: pngBuffer,
+  });
   await opt.locator("img").waitFor();
   await form.getByRole("button", { name: "保存属性" }).click();
   await p.getByText("属性已保存", { exact: true }).waitFor();
@@ -194,16 +228,18 @@ try {
   const backupJson = JSON.parse(backupBuf.toString());
   assert.equal(backupJson.kind, "backup");
   assert.match(
+    backupJson.saved[0].draft.resultImage,
+    /^data:image\/png;base64,/,
+  );
+  assert.match(
     backupJson.attributes[0].options[0].preview,
     /^data:image\/png;base64,/,
   );
-  await p
-    .locator("input[type=file]")
-    .setInputFiles({
-      name: "backup.json",
-      mimeType: "application/json",
-      buffer: backupBuf,
-    });
+  await p.locator("input[type=file]").setInputFiles({
+    name: "backup.json",
+    mimeType: "application/json",
+    buffer: backupBuf,
+  });
   await p.getByText("已恢复草稿与档案", { exact: true }).waitFor();
   await p.getByRole("button", { name: "打开", exact: true }).first().click();
   assert.match(await prompt().inputValue(), /圆脸/);
@@ -216,6 +252,19 @@ try {
   assert.match(await prompt().inputValue(), /蝙蝠翼/);
   if (process.env.SCREENSHOT)
     await p.screenshot({ path: process.env.SCREENSHOT, fullPage: true });
+  await nav("人物设计").click();
+  await group("脸部轮廓").click();
+  await p.getByRole("button", { name: "柔和轮廓" }).click();
+  assert.match(await prompt().inputValue(), /鹅蛋脸/);
+  assert.match(await prompt().inputValue(), /成年人/);
+  await p.getByRole("button", { name: "切换深色主题" }).click();
+  assert.equal(await p.locator("html").getAttribute("data-theme"), "dark");
+  await p.getByRole("button", { name: "切换浅色主题" }).click();
+  await p.getByRole("button", { name: "模板库", exact: true }).click();
+  await p.getByRole("button", { name: /仙侠修士/ }).click();
+  assert.match(await prompt().inputValue(), /国风水墨/);
+  await p.getByRole("button", { name: "↶ 撤销" }).click();
+  assert.match(await prompt().inputValue(), /鹅蛋脸/);
   await p.setViewportSize({ width: 390, height: 844 });
   assert.equal(
     await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth),

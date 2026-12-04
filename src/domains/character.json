@@ -136,7 +136,8 @@
         }
       ],
       "customizable": true,
-      "order": 0
+      "order": 0,
+      "quick": true
     },
     {
       "id": "age",
@@ -204,7 +205,8 @@
         }
       ],
       "customizable": true,
-      "order": 10
+      "order": 10,
+      "quick": true
     },
     {
       "id": "heightCm",
@@ -299,7 +301,9 @@
         }
       ],
       "customizable": true,
-      "order": 30
+      "order": 30,
+      "quick": true,
+      "presentation": "visual"
     },
     {
       "id": "faceShape",
@@ -392,7 +396,9 @@
         }
       ],
       "customizable": true,
-      "order": 40
+      "order": 40,
+      "quick": true,
+      "presentation": "visual"
     },
     {
       "id": "faceWidth",
@@ -660,7 +666,9 @@
         }
       ],
       "customizable": true,
-      "order": 100
+      "order": 100,
+      "quick": true,
+      "presentation": "visual"
     },
     {
       "id": "eyeSize",
@@ -814,7 +822,8 @@
         }
       ],
       "customizable": true,
-      "order": 140
+      "order": 140,
+      "presentation": "visual"
     },
     {
       "id": "browThick",
@@ -987,7 +996,8 @@
         }
       ],
       "customizable": true,
-      "order": 180
+      "order": 180,
+      "presentation": "visual"
     },
     {
       "id": "noseWidth",
@@ -1223,7 +1233,8 @@
         }
       ],
       "customizable": true,
-      "order": 230
+      "order": 230,
+      "presentation": "visual"
     },
     {
       "id": "lipThick",
@@ -1380,7 +1391,8 @@
         }
       ],
       "customizable": true,
-      "order": 270
+      "order": 270,
+      "presentation": "visual"
     },
     {
       "id": "earSize",
@@ -1544,7 +1556,9 @@
         }
       ],
       "customizable": true,
-      "order": 300
+      "order": 300,
+      "quick": true,
+      "presentation": "visual"
     },
     {
       "id": "hairColor",
@@ -1561,7 +1575,8 @@
           "equals": "bald"
         }
       },
-      "order": 310
+      "order": 310,
+      "quick": true
     },
     {
       "id": "hairTexture",
@@ -1678,7 +1693,8 @@
         "en": "Skin color"
       },
       "customizable": true,
-      "order": 340
+      "order": 340,
+      "quick": true
     },
     {
       "id": "skinTexture",
@@ -2278,7 +2294,9 @@
         }
       ],
       "customizable": true,
-      "order": 480
+      "order": 480,
+      "quick": true,
+      "presentation": "visual"
     },
     {
       "id": "fabric",
@@ -2357,7 +2375,8 @@
         "en": "Outfit color"
       },
       "customizable": true,
-      "order": 500
+      "order": 500,
+      "quick": true
     },
     {
       "id": "layers",
@@ -2460,7 +2479,8 @@
         }
       ],
       "customizable": true,
-      "order": 520
+      "order": 520,
+      "presentation": "visual"
     },
     {
       "id": "wear",
@@ -2599,7 +2619,8 @@
         "en": "Role"
       },
       "customizable": true,
-      "order": 550
+      "order": 550,
+      "quick": true
     },
     {
       "id": "expression",
@@ -2667,7 +2688,8 @@
         }
       ],
       "customizable": true,
-      "order": 560
+      "order": 560,
+      "quick": true
     },
     {
       "id": "temper",
@@ -2724,7 +2746,8 @@
         }
       ],
       "customizable": true,
-      "order": 570
+      "order": 570,
+      "quick": true
     },
     {
       "id": "pose",
@@ -2792,7 +2815,8 @@
         }
       ],
       "customizable": true,
-      "order": 580
+      "order": 580,
+      "quick": true
     }
   ],
   "presets": [

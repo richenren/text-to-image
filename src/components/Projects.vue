@@ -52,6 +52,13 @@ function exportProject(p: Saved) {
     ),
   );
 }
+async function verifyResult(src?: string) {
+  if (!src) return;
+  const img = new Image();
+  img.src = src;
+  await img.decode();
+  if (img.width > 4096 || img.height > 4096) throw Error("成图尺寸过大");
+}
 async function importing(e: Event) {
   const el = e.target as HTMLInputElement,
     f = el.files?.[0];
@@ -70,6 +77,7 @@ async function importing(e: Event) {
     );
     if (r.kind === "project") {
       const p = validateSaved(r.project, merged);
+      await verifyResult(p.draft.resultImage);
       s.replaceLibrary(merged.attributes, merged.sections);
       s.saved.push({ ...p, id: newId() });
       message.value = "方案已导入";
@@ -85,6 +93,12 @@ async function importing(e: Event) {
             domainOf(d, merged.attributes, merged.sections),
           ),
         ]),
+      );
+      await Promise.all(
+        [
+          ...Object.values(drafts).map((d) => d.resultImage),
+          ...incoming.map((p: Saved) => p.draft.resultImage),
+        ].map(verifyResult),
       );
       if (!confirm("恢复备份将替换当前两域草稿，并合并档案。是否继续？"))
         return;
@@ -143,6 +157,13 @@ async function importing(e: Event) {
         :key="p.id"
         class="project-card"
       >
+        <img
+          v-if="p.draft.resultImage"
+          class="project-result"
+          :src="p.draft.resultImage"
+          alt="方案成图"
+          loading="lazy"
+        />
         <span class="eyebrow">{{
           p.domainId === "character" ? "人物设计" : "怪物设计"
         }}</span>
